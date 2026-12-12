@@ -1,0 +1,163 @@
+// NIGHTSHIFT waybar. Reload: SUPER+SHIFT+R (or `pkill -SIGUSR2 waybar`).
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 0,
+  "reload_style_on_change": true,
+
+  "modules-left":   ["custom/logo", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right":  ["custom/containers", "cpu", "memory", "temperature", "network",
+                     "pulseaudio", "backlight", "battery", "tray", "custom/notifications", "custom/power"],
+
+  "custom/logo": {
+    "format": "󰣇 NS",
+    "tooltip-format": "NIGHTSHIFT · click: launcher · right-click: keybinds",
+    "on-click": "rofi -show drun",
+    "on-click-right": "~/.config/nightshift/scripts/keybinds.sh"
+  },
+
+  // Each workspace: its number + an icon per app open in it (e.g. "2 󰨞 󰈹").
+  // Click-to-switch does not work with Hyprland's Lua config (waybar sends old-style
+  // dispatches). Scroll over the workspaces, SUPER+1..0, SUPER+ALT+←/→, or SUPER+D (overview).
+  "hyprland/workspaces": {
+    "format": "{name} {windows}",
+    "format-window-separator": " ",
+    "window-rewrite-default": "󰣆",
+    "window-rewrite": {
+      "class<kitty|foot> title<.*n?vim.*>": "\ue62b",
+      "class<kitty|foot> title<.*lazygit.*>": "\ue702",
+      "class<kitty|foot> title<.*lazydocker.*>": "󰡨",
+      "class<kitty|foot>": "\uf489",
+      "class<float>": "\uf489",
+      "class<sysmon>": "󰍛",
+      "class<yazi>": "󰉋",
+      "class<com.microsoft.VSCode|code|code-oss|Code>": "󰨞",
+      "class<cursor|Cursor>": "󰆿",
+      "class<antigravity.*|Antigravity.*>": "󱚣",
+      "class<firefox>": "󰈹",
+      "class<google-chrome|Google-chrome|chromium>": "\uf268",
+      "class<brave-browser|Brave-browser>": "󰖟",
+      "class<com.anthropic.Claude|Claude|claude>": "󰚩",
+      "class<spotify|Spotify>": "󰓇",
+      "class<vesktop|discord>": "󰙯",
+      "class<org.pulseaudio.pavucontrol|pavucontrol>": "󰕾",
+      "class<com.gabm.satty>": "󰋩",
+      "class<mpv>": "󰐹",
+      "class<org.gnome.Nautilus|thunar|dolphin>": "󰉋"
+    },
+    "persistent-workspaces": { "*": 5 },
+    "on-scroll-up":   "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+  },
+
+  "hyprland/window": {
+    "format": "❯ {}",
+    "max-length": 60,
+    "separate-outputs": true
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%a %d %b %Y · %H:%M}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months": "<span color='#a855f7'><b>{}</b></span>",
+        "days":   "<span color='#d8dee9'>{}</span>",
+        "weekdays": "<span color='#00e5ff'><b>{}</b></span>",
+        "today":  "<span color='#39ff14'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+
+  // Shows running containers only while the Docker daemon is up; hidden otherwise.
+  "custom/containers": {
+    "exec": "~/.config/waybar/scripts/containers.sh",
+    "return-type": "json",
+    "interval": 15,
+    "on-click": "kitty --class float -e lazydocker"
+  },
+
+  "cpu": {
+    "format": "󰻠 {usage}%",
+    "interval": 3,
+    "states": { "warning": 70, "critical": 90 },
+    "on-click": "kitty --class sysmon -e btop"
+  },
+
+  "memory": {
+    "format": "󰍛 {used:0.1f}G",
+    "interval": 5,
+    "states": { "warning": 75, "critical": 90 },
+    "tooltip-format": "RAM {used:0.1f} / {total:0.1f} GiB · swap {swapUsed:0.1f} GiB",
+    "on-click": "kitty --class sysmon -e btop"
+  },
+
+  "temperature": {
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "critical-threshold": 90,
+    "format": "󰔏 {temperatureC}°",
+    "interval": 5
+  },
+
+  "network": {
+    "format-wifi": "󰖩 {essid}",
+    "format-ethernet": "󰈀 wired",
+    "format-linked": "󰈀 no ip",
+    "format-disconnected": "󰖪 offline",
+    "tooltip-format": "{ifname} · {ipaddr}/{cidr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
+    "interval": 5,
+    "on-click": "kitty --class float -e nmtui"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 mute",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+  },
+
+  "backlight": {
+    "format": "󰃠 {percent}%",
+    "on-scroll-up": "brightnessctl -e4 -n2 set 5%+",
+    "on-scroll-down": "brightnessctl -e4 -n2 set 5%-"
+  },
+
+  "battery": {
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+    "tooltip-format": "{timeTo} · {power:.1f} W"
+  },
+
+  "tray": { "icon-size": 15, "spacing": 8 },
+
+  "custom/notifications": {
+    "exec": "swaync-client -swb",
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󰂚<span foreground='#39ff14'><sup></sup></span>",
+      "none": "󰂚",
+      "dnd-notification": "󰂛<span foreground='#39ff14'><sup></sup></span>",
+      "dnd-none": "󰂛"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip-format": "Power menu",
+    "on-click": "~/.config/nightshift/scripts/powermenu.sh"
+  }
+}

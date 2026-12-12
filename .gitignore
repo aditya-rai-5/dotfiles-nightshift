@@ -1,0 +1,6 @@
+# machine-local overrides
+hypr/local.lua
+hypr/monitors.lua
+.zshrc.local
+# lazy.nvim writes this on every update; commit it manually if you want pinned plugin versions
+nvim/lazy-lock.json

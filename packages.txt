@@ -1,0 +1,121 @@
+# NIGHTSHIFT package list — official Arch repos only (no AUR).
+# install-packages.sh installs what is missing and marks everything here as
+# "explicitly installed", so a future `pacman -Rns` of something else can never
+# remove these as orphaned dependencies again (what happened on 2026-12-12).
+#
+# Lines are "package   # why". Sections are just for reading.
+
+## essentials (removed by accident on 2026-12-12)
+openssh                    # git push over SSH + your SSH commit signing key
+pipewire-pulse             # sound for browsers / Electron apps
+rtkit                      # realtime priority for PipeWire (no crackling under load)
+alsa-utils                 # alsamixer / amixer for sound debugging
+xdg-desktop-portal-hyprland # screen sharing, screenshots for apps
+xdg-desktop-portal-gtk     # file picker dialogs
+gnome-keyring              # saved passwords for browsers, VS Code, gh
+wl-clipboard               # wl-copy / wl-paste
+qt6-wayland                # Qt apps render natively on Wayland
+rsync
+wget
+
+## core desktop (already there: these just get marked explicit)
+hyprland
+xorg-xwayland
+networkmanager
+pipewire
+wireplumber
+sddm
+polkit-gnome               # password prompts for GUI apps
+waybar
+swaybg                     # wallpaper (lightest option)
+libnotify
+playerctl
+
+## NIGHTSHIFT desktop
+kitty                      # terminal
+rofi                       # launcher + menus (rofi 2.x has native Wayland)
+swaync                     # notifications + control center (replaces mako)
+hyprlock                   # lock screen
+hypridle                   # auto lock / screen off / suspend
+hyprpm                     # plugin manager (hyprexpo workspace overview, scripts/setup-overview.sh)
+cliphist                   # clipboard history
+grim                       # screenshots
+slurp                      # region select
+satty                      # screenshot annotation
+hyprpicker                 # color picker
+brightnessctl
+pavucontrol                # audio mixer (click on the volume module)
+ttf-jetbrains-mono-nerd
+noto-fonts-emoji
+adw-gtk-theme              # dark GTK theme, recolored by NIGHTSHIFT css
+papirus-icon-theme
+
+## shell
+zsh
+zsh-completions
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship
+zoxide
+fzf
+eza
+bat
+
+## editor + terminal workflow
+neovim
+tmux
+yazi                       # terminal file manager (SUPER+E)
+lazygit
+lazydocker                 # docker TUI (click the containers module)
+git-delta                  # pretty diffs (used by lazygit + `gdiff`)
+github-cli                 # gh: PRs, issues, forks for OSS work
+tree-sitter-cli            # needed by LazyVim's treesitter
+ripgrep
+fd
+jq
+fastfetch
+btop
+
+## languages + language servers (system packages, so Mason doesn't duplicate them)
+go
+gopls
+delve
+gofumpt
+go-tools                   # goimports
+golangci-lint
+gcc
+clang                      # clangd, clang-format, clang-tidy
+gdb
+cmake
+ninja
+bear                       # compile_commands.json for clangd in Makefile projects
+valgrind
+python
+pyright
+ruff
+python-debugpy
+rustup                     # rust toolchain manager (provides cargo/rustc)
+rust-analyzer
+lua-language-server        # for editing the nvim + hyprland Lua configs
+stylua
+shellcheck
+shfmt
+nodejs
+npm
+
+## system + network debugging
+strace
+ltrace
+lsof
+sysstat                    # iostat, mpstat, pidstat, sar
+tcpdump
+traceroute
+mtr
+iperf3
+bind                       # dig, nslookup
+ethtool
+nmap
+
+## containers (already set up; just marked explicit)
+docker
+docker-compose

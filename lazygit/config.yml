@@ -1,0 +1,29 @@
+# NIGHTSHIFT lazygit
+gui:
+  nerdFontsVersion: "3"
+  showIcons: true
+  border: rounded
+  showRandomTip: false
+  theme:
+    activeBorderColor: ["#a855f7", bold]
+    inactiveBorderColor: ["#3b4561"]
+    searchingActiveBorderColor: ["#39ff14", bold]
+    optionsTextColor: ["#00e5ff"]
+    selectedLineBgColor: ["#151b29"]
+    inactiveViewSelectedLineBgColor: ["#101522"]
+    cherryPickedCommitFgColor: ["#00e5ff"]
+    cherryPickedCommitBgColor: ["#6d28d9"]
+    markedBaseCommitFgColor: ["#00e5ff"]
+    markedBaseCommitBgColor: ["#6d28d9"]
+    unstagedChangesColor: ["#ff4d6d"]
+    defaultFgColor: ["#d8dee9"]
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --dark --paging=never --line-numbers --syntax-theme=ansi
+  commit:
+    signOff: false
+os:
+  editPreset: nvim
+update:
+  method: never

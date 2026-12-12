@@ -1,0 +1,6 @@
+# NIGHTSHIFT: notifications always go to swaync.
+# mako's package also claims this name; files in ~/.local/share/dbus-1/services win over /usr/share.
+[D-BUS Service]
+Name=org.freedesktop.Notifications
+Exec=/usr/bin/swaync
+SystemdService=swaync.service

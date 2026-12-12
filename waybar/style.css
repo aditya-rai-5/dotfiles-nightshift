@@ -1,0 +1,104 @@
+/* NIGHTSHIFT waybar · palette: themes/colors.md */
+@define-color bg      #080b12;
+@define-color bg2     #101522;
+@define-color surface #151b29;
+@define-color purple  #a855f7;
+@define-color green   #39ff14;
+@define-color cyan    #00e5ff;
+@define-color text    #d8dee9;
+@define-color muted   #8491a5;
+@define-color border  #6d28d9;
+@define-color error   #ff4d6d;
+@define-color warning #facc15;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.88);
+    color: @text;
+    border-bottom: 1px solid alpha(@border, 0.55);
+}
+
+tooltip {
+    background: @bg2;
+    border: 1px solid @border;
+    border-radius: 6px;
+}
+tooltip label { color: @text; font-weight: 500; }
+
+/* every module: same padding, thin separator */
+#custom-logo, #workspaces, #window, #clock, #custom-containers, #cpu, #memory,
+#temperature, #network, #pulseaudio, #backlight, #battery, #tray,
+#custom-notifications, #custom-power {
+    padding: 0 10px;
+    margin: 4px 0;
+}
+#cpu, #memory, #temperature, #network, #pulseaudio, #backlight, #battery, #custom-containers {
+    border-left: 1px solid alpha(@muted, 0.18);
+}
+
+#custom-logo {
+    color: @green;
+    font-weight: 800;
+    padding: 0 12px 0 14px;
+    text-shadow: 0 0 6px alpha(@green, 0.55);
+}
+
+/* workspaces: number + app icons. empty = dim, has windows = text, active = purple pill */
+#workspaces { padding: 0 4px; }
+#workspaces button {
+    color: alpha(@muted, 0.45);
+    padding: 0 8px;
+    margin: 0 2px;
+    background: transparent;
+    border-radius: 4px;
+    box-shadow: none;
+    transition: none;
+}
+#workspaces button:not(.empty) { color: @text; }
+#workspaces button.visible { color: @cyan; }
+#workspaces button.active {
+    color: @purple;
+    background: alpha(@purple, 0.12);
+    box-shadow: inset 0 -2px @purple;
+    text-shadow: 0 0 8px alpha(@purple, 0.7);
+}
+#workspaces button.urgent { color: @error; background: alpha(@error, 0.15); }
+#workspaces button:hover { background: alpha(@surface, 0.9); color: @cyan; }
+
+#window { color: @muted; font-weight: 500; }
+window#waybar.empty #window { color: transparent; }
+
+#clock {
+    color: @cyan;
+    font-weight: 800;
+    text-shadow: 0 0 6px alpha(@cyan, 0.45);
+}
+
+/* system status: green; info: cyan */
+#cpu, #memory, #temperature { color: @green; }
+#network, #pulseaudio, #backlight, #custom-containers { color: @cyan; }
+#battery { color: @green; }
+
+#cpu.warning, #memory.warning, #battery.warning { color: @warning; }
+#cpu.critical, #memory.critical, #temperature.critical, #battery.critical:not(.charging) { color: @error; }
+#battery.charging, #battery.plugged { color: @cyan; }
+#network.disconnected, #pulseaudio.muted { color: @muted; }
+#custom-containers.idle { color: @muted; }
+
+#tray { padding: 0 8px; }
+#tray > .needs-attention { background: alpha(@error, 0.3); }
+
+#custom-notifications { color: @text; }
+#custom-power {
+    color: @error;
+    padding: 0 14px 0 10px;
+}
+#custom-power:hover { text-shadow: 0 0 8px alpha(@error, 0.8); }

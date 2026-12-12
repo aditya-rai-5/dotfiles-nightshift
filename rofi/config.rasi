@@ -1,0 +1,103 @@
+/* NIGHTSHIFT rofi (rofi 2.x, native Wayland) */
+configuration {
+    modi:                "drun,run,window";
+    show-icons:          true;
+    icon-theme:          "Papirus-Dark";
+    terminal:            "kitty";
+    drun-display-format: "{name}";
+    display-drun:        "apps";
+    display-run:         "run";
+    display-window:      "windows";
+    font:                "JetBrainsMono Nerd Font 12";
+    matching:            "fuzzy";
+    sort:                true;
+    sorting-method:      "fzf";
+    case-sensitive:      false;
+    hover-select:        true;
+    me-select-entry:     "";
+    me-accept-entry:     "MousePrimary";
+    kb-cancel:           "Escape,Control+g,Control+bracketleft";
+}
+
+@theme "/dev/null"
+
+* {
+    bg:       #080b12f0;
+    bg2:      #101522;
+    surface:  #151b29;
+    purple:   #a855f7;
+    green:    #39ff14;
+    cyan:     #00e5ff;
+    fg:       #d8dee9;
+    muted:    #8491a5;
+    border-c: #6d28d9;
+    error:    #ff4d6d;
+
+    background-color: transparent;
+    text-color:       @fg;
+    spacing:          0;
+}
+
+window {
+    width:            640px;
+    location:         center;
+    anchor:           center;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @border-c;
+    border-radius:    8px;
+    padding:          14px;
+}
+
+mainbox { children: [ inputbar, message, listview, mode-switcher ]; spacing: 12px; }
+
+inputbar {
+    children:         [ prompt, textbox-sep, entry ];
+    background-color: @bg2;
+    border:           0 0 2px 0;
+    border-color:     @purple;
+    border-radius:    6px;
+    padding:          10px 12px;
+}
+prompt      { text-color: @green; font: "JetBrainsMono Nerd Font Bold 12"; }
+textbox-sep { expand: false; str: "  ❯  "; text-color: @purple; }
+entry       { placeholder: "search…"; placeholder-color: @muted; cursor: text; }
+
+message  { background-color: @bg2; border-radius: 6px; padding: 8px 12px; }
+textbox  { text-color: @cyan; }
+
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      2px;
+}
+
+element {
+    padding:          7px 10px;
+    border-radius:    5px;
+    spacing:          10px;
+    children:         [ element-icon, element-text ];
+}
+element-icon { size: 20px; }
+element-text { vertical-align: 0.5; }
+element alternate.normal { background-color: transparent; }
+
+element selected.normal {
+    background-color: @surface;
+    border:           0 0 0 3px;
+    border-color:     @green;
+}
+element selected.normal element-text { text-color: @cyan; }
+element urgent.normal  element-text  { text-color: @error; }
+element active.normal  element-text  { text-color: @purple; }
+
+mode-switcher { spacing: 6px; }
+button {
+    padding:          6px;
+    border-radius:    5px;
+    background-color: @bg2;
+    text-color:       @muted;
+}
+button selected { background-color: @surface; text-color: @purple; }

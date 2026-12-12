@@ -1,0 +1,17 @@
+# NIGHTSHIFT yazi colors
+[mgr]
+cwd = { fg = "#00e5ff", bold = true }
+border_symbol = "│"
+border_style  = { fg = "#151b29" }
+find_keyword  = { fg = "#39ff14", bold = true }
+find_position = { fg = "#a855f7" }
+
+[filetype]
+rules = [
+  { mime = "image/*",  fg = "#facc15" },
+  { mime = "video/*",  fg = "#c084fc" },
+  { mime = "audio/*",  fg = "#c084fc" },
+  { mime = "application/{zip,gzip,x-tar,x-bzip2,x-7z-compressed,x-xz,zstd}", fg = "#ff4d6d" },
+  { url = "*", is = "exec", fg = "#39ff14" },
+  { url = "*/", fg = "#00e5ff" },
+]

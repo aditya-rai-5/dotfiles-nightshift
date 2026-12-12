@@ -1,0 +1,130 @@
+# NIGHTSHIFT starship prompt
+#   ~/Project/api  main ⇡1 !2   1.24  took 4s
+#   ❯
+"$schema" = 'https://starship.rs/config-schema.json'
+palette = "nightshift"
+add_newline = true
+command_timeout = 400
+
+format = """
+$username$hostname$directory$git_branch$git_state$git_status\
+$golang$python$rust$c$nodejs$lua$docker_context$kubernetes\
+$cmd_duration$jobs$status
+$character"""
+
+[palettes.nightshift]
+bg = "#080b12"
+surface = "#151b29"
+purple = "#a855f7"
+green = "#39ff14"
+cyan = "#00e5ff"
+text = "#d8dee9"
+muted = "#8491a5"
+border = "#6d28d9"
+error = "#ff4d6d"
+warning = "#facc15"
+
+[username]
+show_always = false            # only over SSH / as root
+format = "[$user]($style)[@](muted)"
+style_user = "purple bold"
+style_root = "error bold"
+
+[hostname]
+ssh_only = true
+format = "[$hostname]($style) "
+style = "purple"
+
+[directory]
+style = "cyan bold"
+read_only = " 󰌾"
+read_only_style = "error"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+home_symbol = "~"
+
+[git_branch]
+symbol = "\uf418 "
+format = "[$symbol$branch(:$remote_branch)]($style) "
+style = "purple bold"
+
+[git_state]
+style = "warning bold"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "warning"
+conflicted = "[=$count](error)"
+ahead = "[⇡$count](green)"
+behind = "[⇣$count](error)"
+diverged = "[⇕⇡$ahead_count⇣$behind_count](error)"
+untracked = "?$count"
+stashed = "≡$count "
+modified = "!$count"
+staged = "[+$count](green)"
+renamed = "»$count"
+deleted = "✘$count"
+
+[golang]
+symbol = "\ue627 "
+format = "[$symbol$version]($style) "
+style = "cyan"
+
+[python]
+symbol = "\ue73c "
+format = '[$symbol$version( \($virtualenv\))]($style) '
+style = "warning"
+
+[rust]
+symbol = "\ue7a8 "
+format = "[$symbol$version]($style) "
+style = "error"
+
+[c]
+symbol = "\ue61e "
+format = "[$symbol$version]($style) "
+style = "cyan"
+detect_extensions = ["c", "h", "cpp", "hpp", "cc"]
+
+[nodejs]
+symbol = "\ue718 "
+format = "[$symbol$version]($style) "
+style = "green"
+
+[lua]
+symbol = "\ue620 "
+format = "[$symbol$version]($style) "
+style = "purple"
+
+[docker_context]
+symbol = "\uf308 "
+format = "[$symbol$context]($style) "
+style = "cyan"
+
+[kubernetes]
+disabled = false
+symbol = "󱃾 "
+format = "[$symbol$context( \\($namespace\\))]($style) "
+style = "purple"
+detect_files = ["Chart.yaml", "kustomization.yaml", "skaffold.yaml", "Tiltfile", "kind.yaml", "kind-config.yaml"]
+detect_folders = ["k8s", "manifests", "charts", "deploy"]
+
+[cmd_duration]
+min_time = 2000
+format = "[took $duration]($style) "
+style = "muted"
+
+[jobs]
+symbol = "✦"
+style = "purple"
+
+[status]
+disabled = false
+format = "[✘ $status]($style) "
+style = "error"
+
+[character]
+success_symbol = "[❯](green bold)"
+error_symbol = "[❯](error bold)"
+vimcmd_symbol = "[❮](purple bold)"
