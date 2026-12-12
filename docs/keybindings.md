@@ -59,7 +59,7 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 |---|---|
 | `SUPER + 1 … 9, 0` | Go to workspace 1 … 10 |
 | `SUPER + SHIFT + 1 … 9, 0` | Send window to workspace 1 … 10 |
-| `SUPER + D` | **Overview of all workspaces** (hyprexpo grid; window list until it's set up). Again to close |
+| `SUPER + D` | **Overview of all workspaces** (every window, grouped by workspace; Enter jumps). Again to close |
 | `SUPER + ALT + → / L` or `SUPER + Page Down` | Next workspace |
 | `SUPER + ALT + ← / H` or `SUPER + Page Up` | Previous workspace |
 | `SUPER + ALT + SHIFT + → / L` | Take the window to the next workspace |

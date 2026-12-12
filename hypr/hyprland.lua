@@ -54,8 +54,6 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
     hl.exec_cmd("hypridle")                                 -- auto lock / screen off
     hl.exec_cmd("wl-paste --watch cliphist store")          -- clipboard history
-    -- plugins enabled with hyprpm (hyprexpo = workspace overview). No-op if none.
-    hl.exec_cmd("command -v hyprpm >/dev/null && hyprpm reload -n")
 end)
 
 -- ══ INPUT ════════════════════════════════════════════════════════════════
@@ -236,7 +234,7 @@ for i = 1, 10 do
     bind("SUPER + " .. key,         hl.dsp.focus({ workspace = i }),       "Workspace: Go to " .. i)
     bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }), "Workspace: Send window to " .. i)
 end
--- SUPER+D: overview of all workspaces (hyprexpo grid, or window list until it's installed)
+-- SUPER+D: overview of all workspaces (every window grouped by workspace; Enter jumps)
 bind("SUPER + D",       run(SCRIPTS .. "/overview.sh"), "Workspace: Overview of all workspaces")
 -- Next / previous workspace (1 → 2 → 3 …, empty ones included)
 bind("SUPER + ALT + l",           hl.dsp.focus({ workspace = "r+1" }),       "Workspace: Next")

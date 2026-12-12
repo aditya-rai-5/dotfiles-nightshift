@@ -1,15 +1,9 @@
 #!/usr/bin/env bash
 # Workspace overview (SUPER + D).
-#  * hyprexpo plugin loaded → its live grid of all workspaces (click one, or arrows + Enter)
-#  * otherwise              → rofi list of every window grouped by workspace; Enter jumps to it
-# Install the plugin once with: ~/dotfiles-nightshift/scripts/setup-overview.sh
+# Every window grouped by workspace in rofi; type to filter, Enter jumps to it, SUPER+D again closes.
+# (The hyprexpo grid plugin was dropped upstream for Hyprland 0.57; see the GitHub issues.)
 set -uo pipefail
 . "$(dirname "$(readlink -f "$0")")/lib.sh"
-
-if hyprctl plugin list 2>/dev/null | grep -qi hyprexpo; then
-    hyprctl dispatch "$(cat "$STATE/expo-dispatch" 2>/dev/null || echo 'hl.plugin.hyprexpo.expo("toggle")')" >/dev/null
-    exit 0
-fi
 
 need jq rofi
 pkill -x rofi && exit 0          # pressing SUPER+D again closes it

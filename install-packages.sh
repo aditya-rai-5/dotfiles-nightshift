@@ -38,7 +38,7 @@ echo ":: Rust toolchain"
 if command -v rustup >/dev/null; then
     rustup default &>/dev/null || rustup default stable
     # rustup's rust-analyzer stub comes first on PATH and needs this component
-    rustup component list --installed 2>/dev/null | grep -q '^rust-analyzer' || rustup component add rust-analyzer
+    grep -q '^rust-analyzer' <<<"$(rustup component list --installed 2>/dev/null)" || rustup component add rust-analyzer
 fi
 
 cat <<'MSG'

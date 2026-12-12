@@ -28,7 +28,7 @@ mv "$MANIFEST" "$MANIFEST.uninstalled-$(date +%Y%m%d-%H%M%S)"
 if [[ "${1:-}" == "--restore" && -d "$STATE/replaced" ]]; then
     echo ":: Restoring files install.sh moved aside"
     # newest run first; an item already put back is not overwritten by an older copy
-    for run in $(ls -1r "$STATE/replaced"); do
+    for run in $(cd "$STATE/replaced" && printf "%s\n" * | sort -r); do
         for item in .zshrc .config/starship.toml .config/hypr .config/waybar .config/kitty .config/rofi .config/swaync \
                     .config/tmux .config/yazi .config/lazygit .config/nvim .config/gtk-3.0/gtk.css .config/gtk-4.0/gtk.css \
                     .config/xdg-desktop-portal/hyprland-portals.conf .config/nightshift \

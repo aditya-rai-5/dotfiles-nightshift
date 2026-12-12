@@ -32,10 +32,12 @@ Switch to a text console with `CTRL + ALT + F3`, log in, then:
     stow -d ~/Project/dotfiles -t ~ hypr waybar mako fuzzel foot kitty portal   # previous setup
     sudo systemctl restart sddm                                          # back to the login screen
 
-## SUPER+D shows a list instead of the workspace grid
-The grid is the hyprexpo plugin. Not set up yet: `~/.config/nightshift/scripts/setup-overview.sh`.
-After a Hyprland update the plugin must be rebuilt for the new version: `hyprpm update && hyprpm reload -n`.
-Until then the list is shown on purpose (a plugin built for another version is never loaded).
+## SUPER+D shows a list, not a grid of workspaces
+On purpose. The official grid plugin (hyprexpo) was removed from hyprwm/hyprland-plugins on
+2026-05-12 ("drop unmaintained plugins") and has no build for Hyprland 0.57. NIGHTSHIFT does not
+install unreviewed third-party plugins, so SUPER+D lists every window grouped by workspace instead.
+`hyprpm` and the official repo's plugins (all disabled) may be installed from an earlier attempt:
+`hyprpm remove hyprland-plugins` and `sudo pacman -Rns hyprpm` clean them up.
 
 ## Clicking a workspace in waybar does nothing
 Known limitation: waybar sends old-style commands (`dispatch workspace 2`) that Hyprland's Lua

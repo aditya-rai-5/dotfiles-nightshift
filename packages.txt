@@ -37,7 +37,6 @@ rofi                       # launcher + menus (rofi 2.x has native Wayland)
 swaync                     # notifications + control center (replaces mako)
 hyprlock                   # lock screen
 hypridle                   # auto lock / screen off / suspend
-hyprpm                     # plugin manager (hyprexpo workspace overview, scripts/setup-overview.sh)
 cliphist                   # clipboard history
 grim                       # screenshots
 slurp                      # region select

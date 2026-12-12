@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Shared helpers for NIGHTSHIFT scripts. Sourced, not run.
 NS="${NS:-$HOME/.config/nightshift}"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/nightshift"

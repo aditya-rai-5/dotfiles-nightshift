@@ -134,7 +134,8 @@ for f in "$REPO"/scripts/*.sh "$REPO"/waybar/scripts/*.sh "$REPO"/*.sh; do
     bash -n "$f" || bad "syntax error: ${f#$REPO/}"
 done && ok "all shell scripts: bash -n ok"
 if command -v kitty >/dev/null; then
-    kitty +runpy 'from kitty.config import load_config; import sys; load_config(sys.argv[-1])' "$REPO/kitty/kitty.conf" 2>&1 | grep -qiE 'error|unknown|ignor|invalid' \
+    kout=$(kitty +runpy 'from kitty.config import load_config; import sys; load_config(sys.argv[-1])' "$REPO/kitty/kitty.conf" 2>&1)
+    grep -qiE 'error|unknown|ignor|invalid' <<<"$kout" \
         && warn "kitty.conf: kitty reported unknown options" || ok "kitty.conf loads"
 else warn "kitty not installed: kitty.conf not checked"; fi
 if command -v rofi >/dev/null; then
