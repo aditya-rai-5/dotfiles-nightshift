@@ -2,6 +2,7 @@
 // Overview: a full-screen grid of every workspace with live previews of its windows.
 // DesktopClock.qml: big lock-screen-style clock + now playing, above the wallpaper, below windows.
 // Osd.qml: volume / mic / brightness pill when they change.
+// Visualizer.qml: audio bars on the wallpaper's floor while sound plays (needs cava).
 // Runs as a small background daemon (started at login) so it opens instantly;
 // scripts/overview.sh toggles it with:  qs -p <this dir> ipc call overview toggle
 import QtQuick
@@ -71,6 +72,7 @@ ShellRoot {
 
     DesktopClock {}
     Osd {}
+    Visualizer {}
 
     LazyLoader {
         active: root.loaded

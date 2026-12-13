@@ -98,6 +98,13 @@ Turn the window glow off in `hypr/hyprland.lua` (`decoration.glow.enabled = fals
   It sits under every window, so you see it on empty workspaces. Under it: a greeting, and while music
   or a video plays (Spotify, Firefox, mpv…), a now-playing card with previous / play-pause / next.
 
+## Audio visualizer
+While sound plays, neon bars dance on the grid "floor" at the bottom of the wallpaper
+(`quickshell/overview/Visualizer.qml`, analysis by `cava` with `quickshell/overview/cava.conf`).
+cava only runs while something plays. Change `floorFraction` (how high the floor is: 0.2 = bottom
+20% of the screen, made for nightcity.png), and `bars` / `framerate` in `cava.conf`.
+Delete the `Visualizer {}` line in `quickshell/overview/shell.qml` to turn it off.
+
 ## Volume / brightness pop-up
 Changing volume, mic mute or brightness shows a pill at the bottom of the screen for ~1.5 s
 (`quickshell/overview/Osd.qml`). Volume follows PipeWire, so the keys, scrolling on waybar and
