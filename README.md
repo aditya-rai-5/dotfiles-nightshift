@@ -93,6 +93,9 @@ Turn the window glow off in `hypr/hyprland.lua` (`decoration.glow.enabled = fals
 * `~/.config/nightshift/scripts/wallpaper.sh generate` renders a **new random city** at your
   screen size (`generate 42` for a specific seed).
 * `wallpaper.sh set /path/to/image.png` for any image. The lock screen uses the same image.
+* The big clock on the wallpaper (same style as the lock screen) is `quickshell/overview/DesktopClock.qml`:
+  change size, position or date format there; delete the `DesktopClock {}` line in `shell.qml` to hide it.
+  It sits under every window, so you see it on empty workspaces.
 
 ## Browser: Firefox
 Firefox is the browser for `SUPER+B` and `SUPER+Space`, and the default for every link
