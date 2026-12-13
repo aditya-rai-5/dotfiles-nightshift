@@ -6,6 +6,10 @@
 #                         !yt youtube · !so stackoverflow · !w wikipedia · !mdn · !npm · !pypi
 #   go <pkg>              pkg.go.dev              man <page>   man7.org (Linux man pages)
 #   rs <crate>            docs.rs                 ap <pkg>     archlinux.org packages
+#   chatgpt|gpt <question>   ask ChatGPT     claude <question>   ask Claude
+#   gemini <question>        ask Gemini (Gemini has no official prefill link, so the question
+#                            is also copied to the clipboard: paste with Ctrl+V if the box is empty)
+#   (the AI word alone just opens that site)
 # Recent searches are listed first (stored in ~/.local/state/nightshift/search-history).
 set -uo pipefail
 . "$(dirname "$(readlink -f "$0")")/lib.sh"
@@ -16,16 +20,32 @@ HIST="$STATE/search-history"; touch "$HIST"
 
 q=$(tac "$HIST" | awk '!seen[$0]++' | head -50 |
     rofi -dmenu -i -p "search" \
-         -mesg "words → Brave Search · URL → open · !gh !aw !yt !so bangs · go/rs/man/ap <name>" \
+         -mesg "words → Brave Search · URL → open · !gh !aw !yt bangs · go/rs/man/ap <name> · chatgpt/claude/gemini <question>" \
          -theme-str 'window { width: 720px; } listview { lines: 8; }') || exit 0
 q="$(printf '%s' "$q" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')"
 [[ -z "$q" ]] && exit 0
 printf '%s\n' "$q" >> "$HIST"
 tail -n 500 "$HIST" > "$HIST.tmp" && mv "$HIST.tmp" "$HIST"
 
-enc() { python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote_plus(sys.argv[1]))' "$1"; }
+enc() { python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1"; }
 rest="${q#* }"
-case "$q" in
+[[ "$q" == *" "* ]] || rest=""
+first="${q%% *}"; first="${first,,}"     # first word, lowercase: "ChatGPT how…" works too
+
+case "$first" in
+    chatgpt|gpt)
+        url="https://chatgpt.com/${rest:+?q=$(enc "$rest")}" ;;
+    claude)
+        url="https://claude.ai/new${rest:+?q=$(enc "$rest")}" ;;
+    gemini)
+        url="https://gemini.google.com/app${rest:+?q=$(enc "$rest")}"
+        if [[ -n "$rest" && -z "${NS_DRY:-}" ]] && command -v wl-copy >/dev/null; then
+            printf '%s' "$rest" | wl-copy
+            notify "Gemini" "Question copied: if the box is empty, paste with Ctrl+V"
+        fi ;;
+esac
+
+[[ -z "${url:-}" ]] && case "$q" in
     http://*|https://*|file://*)                 url="$q" ;;
     localhost*|127.0.0.1*|0.0.0.0*)              url="http://$q" ;;
     "go "*)  url="https://pkg.go.dev/search?q=$(enc "$rest")" ;;

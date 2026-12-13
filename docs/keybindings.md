@@ -11,7 +11,7 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 | **tap `SUPER`** (press and release alone) | App launcher (rofi); tap again to close |
 | `SUPER + E` | File manager (yazi, floating) |
 | `SUPER + B` | Firefox |
-| `SUPER + Space` | **Search the web** → Firefox (words, URLs, `!gh` `!aw` `!yt` `!so` bangs, `go`/`rs`/`man`/`ap <name>`) |
+| `SUPER + Space` | **Search the web** → Firefox (words, URLs, `!gh` `!aw` `!yt` `!so` bangs, `go`/`rs`/`man`/`ap <name>`; start with `chatgpt`/`gpt`, `claude` or `gemini` to ask that AI) |
 | `SUPER + G` | System monitor (btop, floating) |
 
 ## Tools
