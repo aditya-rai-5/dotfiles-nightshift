@@ -32,11 +32,15 @@ Switch to a text console with `CTRL + ALT + F3`, log in, then:
     stow -d ~/Project/dotfiles -t ~ hypr waybar mako fuzzel foot kitty portal   # previous setup
     sudo systemctl restart sddm                                          # back to the login screen
 
-## SUPER+D shows a list, not a grid of workspaces
-On purpose. The official grid plugin (hyprexpo) was removed from hyprwm/hyprland-plugins on
-2026-05-12 ("drop unmaintained plugins") and has no build for Hyprland 0.57. NIGHTSHIFT does not
-install unreviewed third-party plugins, so SUPER+D lists every window grouped by workspace instead.
-`hyprpm` and the official repo's plugins (all disabled) may be installed from an earlier attempt:
+## SUPER+D shows a list, not the workspace grid
+The grid is NIGHTSHIFT's own Quickshell overview (`quickshell/overview/`; hyprexpo was dropped
+upstream and has no build for Hyprland 0.57). The list is the fallback when it can't run:
+- `quickshell` not installed: `sudo pacman -S --needed quickshell` (or `./install-packages.sh`).
+- It crashed or won't start: see why with `qs log -p ~/.config/nightshift/quickshell/overview`,
+  restart it with `qs kill -p ~/.config/nightshift/quickshell/overview; ~/.config/nightshift/scripts/overview.sh --daemon`.
+- Edited the QML? Quickshell reloads it live while it runs.
+
+`hyprpm` and the official plugins repo may be installed from an earlier attempt:
 `hyprpm remove hyprland-plugins` and `sudo pacman -Rns hyprpm` clean them up.
 
 ## Clicking a workspace in waybar does nothing

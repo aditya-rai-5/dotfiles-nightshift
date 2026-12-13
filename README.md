@@ -117,7 +117,7 @@ Full list: [docs/keybindings.md](docs/keybindings.md).
 | `wallpaper.sh restore\|set\|pick\|generate` | swaybg wallpaper, remembered across logins | autostart, `SUPER+W` |
 | `powermenu.sh` | lock / suspend / log out / reboot / shut down (confirms the last three) | `SUPER+SHIFT+Escape`, ⏻ |
 | `keybinds.sh` | searchable list of all described binds, read live from Hyprland | `SUPER+/` |
-| `overview.sh` | workspace overview: every window grouped by workspace in rofi (type to filter, Enter jumps) | `SUPER+D` |
+| `overview.sh [--daemon]` | workspace overview: grid of all workspaces with live window previews (Quickshell, `quickshell/overview/`); rofi window list if quickshell is missing | `SUPER+D` |
 | `web-search.sh` | rofi search box → Brave: words go to Brave Search, URLs/domains open directly, `!bangs`, `go`/`rs`/`man`/`ap <name>` shortcuts; remembers recent searches | `SUPER+Space` |
 | `brave-setup.sh [--check\|--undo]` | Brave vertical tabs on the right (edits only those keys in the profile, saves a copy first, refuses while Brave runs) | — |
 | `system-info.sh` | host, kernel, load, temperature, RAM, disk, battery, IP, docker | `SUPER+I` |

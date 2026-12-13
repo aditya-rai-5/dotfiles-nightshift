@@ -54,6 +54,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
     hl.exec_cmd("hypridle")                                 -- auto lock / screen off
     hl.exec_cmd("wl-paste --watch cliphist store")          -- clipboard history
+    hl.exec_cmd(SCRIPTS .. "/overview.sh --daemon")         -- SUPER+D workspace overview, kept warm
 end)
 
 -- ══ INPUT ════════════════════════════════════════════════════════════════
@@ -163,6 +164,7 @@ hl.window_rule({ match = { pin = 1 }, border_color = rgba(C.green) })
 
 -- Launcher, pickers and notifications appear instantly
 hl.layer_rule({ match = { namespace = "rofi" },         no_anim = true })
+hl.layer_rule({ match = { namespace = "nightshift-overview" }, no_anim = true })  -- animates itself
 hl.layer_rule({ match = { namespace = "selection" },    no_anim = true })
 hl.layer_rule({ match = { namespace = "hyprpicker" },   no_anim = true })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, animation = "slide right" })
@@ -234,7 +236,7 @@ for i = 1, 10 do
     bind("SUPER + " .. key,         hl.dsp.focus({ workspace = i }),       "Workspace: Go to " .. i)
     bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }), "Workspace: Send window to " .. i)
 end
--- SUPER+D: overview of all workspaces (every window grouped by workspace; Enter jumps)
+-- SUPER+D: overview of all workspaces (grid with live window previews; quickshell/overview/)
 bind("SUPER + D",       run(SCRIPTS .. "/overview.sh"), "Workspace: Overview of all workspaces")
 -- Next / previous workspace (1 → 2 → 3 …, empty ones included)
 bind("SUPER + ALT + l",           hl.dsp.focus({ workspace = "r+1" }),       "Workspace: Next")

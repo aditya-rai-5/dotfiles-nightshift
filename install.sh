@@ -144,14 +144,17 @@ else warn "rofi not installed: config.rasi not checked"; fi
 
 c "Programs NIGHTSHIFT starts"
 for b in kitty rofi waybar swaync swaybg hypridle hyprlock cliphist wl-paste grim slurp satty hyprpicker \
-         brightnessctl wpctl playerctl jq yazi btop nvim tmux zsh starship lazygit lazydocker pavucontrol \
+         brightnessctl wpctl playerctl qs jq yazi btop nvim tmux zsh starship lazygit lazydocker pavucontrol \
          /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 gnome-keyring-daemon; do
     command -v "$b" >/dev/null 2>&1 && ok "$b" || warn "missing: $b"
 done
 
 c "Leftovers"
-if pgrep -x qs >/dev/null || pgrep -f quickshell >/dev/null; then warn "Quickshell (end-4) is still running"; else ok "no Quickshell / end-4 process"; fi
-grep -rlsE 'quickshell|illogical-impulse|qs -c ii' "$REPO/hypr" "$REPO/waybar" "$REPO/zsh" >/dev/null && bad "end-4 reference found in NIGHTSHIFT configs" || ok "no end-4 references in NIGHTSHIFT configs"
+# (NIGHTSHIFT's own overview runs as "qs -p …/quickshell/overview"; only other Quickshell configs count)
+qs_other=$(pgrep -af '(^|/)(qs|quickshell)( |$)' 2>/dev/null)
+qs_other=$(grep -v '/quickshell/overview' <<<"$qs_other")
+if [[ -n "$qs_other" ]]; then warn "another Quickshell config (end-4?) is still running"; else ok "no end-4 Quickshell process"; fi
+grep -rlsE 'illogical-impulse|qs -c ii' "$REPO/hypr" "$REPO/waybar" "$REPO/zsh" >/dev/null && bad "end-4 reference found in NIGHTSHIFT configs" || ok "no end-4 references in NIGHTSHIFT configs"
 n=$(pgrep -cx mako); ((n)) && warn "mako is running now: after re-login swaync replaces it (two daemons can't both own notifications)" || true
 
 echo

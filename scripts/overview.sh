@@ -1,10 +1,35 @@
 #!/usr/bin/env bash
 # Workspace overview (SUPER + D).
-# Every window grouped by workspace in rofi; type to filter, Enter jumps to it, SUPER+D again closes.
-# (The hyprexpo grid plugin was dropped upstream for Hyprland 0.57; see the GitHub issues.)
+#  * quickshell installed → full-screen grid of every workspace with live window previews
+#    (quickshell/overview/). Click a window to focus it, click a workspace to go there,
+#    drag a window onto another workspace to move it, middle-click closes, type to search.
+#  * otherwise            → rofi list of every window grouped by workspace; Enter jumps to it.
+#
+#   overview.sh           toggle (SUPER+D)
+#   overview.sh --daemon  start the overview in the background (Hyprland autostart), so it opens instantly
 set -uo pipefail
 . "$(dirname "$(readlink -f "$0")")/lib.sh"
 
+QS_CFG="$NS/quickshell/overview"
+
+if command -v qs >/dev/null 2>&1 && [[ -f "$QS_CFG/shell.qml" ]]; then
+    qsc() { qs -p "$QS_CFG" "$@"; }
+    start() { qsc --no-duplicate --daemonize >/dev/null 2>&1; }
+
+    if [[ ${1:-} == --daemon ]]; then start; exit 0; fi
+    qsc ipc call overview toggle >/dev/null 2>&1 && exit 0
+
+    # not running yet (or crashed): start it and open as soon as it answers
+    start
+    for _ in {1..40}; do
+        qsc ipc call overview open >/dev/null 2>&1 && exit 0
+        sleep 0.05
+    done
+    notify "Overview" "Quickshell overview didn't start; showing the list. Log: qs log -p $QS_CFG" normal
+fi
+[[ ${1:-} == --daemon ]] && exit 0
+
+# ── fallback: rofi list ────────────────────────────────────────────────────
 need jq rofi
 pkill -x rofi && exit 0          # pressing SUPER+D again closes it
 

@@ -41,6 +41,7 @@ cliphist                   # clipboard history
 grim                       # screenshots
 slurp                      # region select
 satty                      # screenshot annotation
+quickshell                 # SUPER+D workspace overview with live previews (quickshell/overview/)
 hyprpicker                 # color picker
 brightnessctl
 pavucontrol                # audio mixer (click on the volume module)
