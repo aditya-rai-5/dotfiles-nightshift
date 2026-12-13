@@ -98,11 +98,15 @@ window#waybar.empty #window { color: transparent; }
 
 /* mini visualizer next to the clock (colors come from the script) */
 #custom-cava {
+    border-radius: 6px;
+    transition: background-color 120ms ease;
     padding: 0 10px 0 2px;
     margin: 4px 0;
     font-size: 13px;
     letter-spacing: 1px;
 }
+
+#custom-cava:hover { background: alpha(@surface, 0.95); }
 
 /* system status: green; info: cyan */
 #cpu, #memory, #temperature { color: @green; }

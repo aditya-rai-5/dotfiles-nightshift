@@ -106,6 +106,9 @@ cava only runs while something plays. Change `floorFraction` (how high the floor
 Delete the `Visualizer {}` line in `quickshell/overview/shell.qml` to turn it off.
 A mini version sits next to the clock in waybar (`waybar/scripts/cava.sh` + `cava.conf`), hidden while
 nothing plays; remove `"custom/cava"` from `modules-center` in `waybar/config.jsonc` to drop it.
+**Click it** for the now-playing panel (`quickshell/overview/MediaPopup.qml`): art, title, artist, which app
+is playing, a seek bar (click to jump), previous / play-pause / next and **open** (jumps to the app's window);
+several players get chips to switch. Right-click: play/pause · scroll: previous/next track · Esc or click outside closes.
 
 ## Volume / brightness pop-up
 Changing volume, mic mute or brightness shows a pill at the bottom of the screen for ~1.5 s
