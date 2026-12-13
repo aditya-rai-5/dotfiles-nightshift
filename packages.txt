@@ -33,6 +33,7 @@ playerctl
 
 ## NIGHTSHIFT desktop
 kitty                      # terminal
+firefox                    # browser: SUPER+B, SUPER+Space, default for every link (install.sh)
 rofi                       # launcher + menus (rofi 2.x has native Wayland)
 swaync                     # notifications + control center (replaces mako)
 hyprlock                   # lock screen

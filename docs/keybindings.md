@@ -10,8 +10,8 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 | `SUPER + SHIFT + Return` | Floating terminal |
 | **tap `SUPER`** (press and release alone) | App launcher (rofi); tap again to close |
 | `SUPER + E` | File manager (yazi, floating) |
-| `SUPER + B` | Brave |
-| `SUPER + Space` | **Search the web** → Brave (words, URLs, `!gh` `!aw` `!yt` `!so` bangs, `go`/`rs`/`man`/`ap <name>`) |
+| `SUPER + B` | Firefox |
+| `SUPER + Space` | **Search the web** → Firefox (words, URLs, `!gh` `!aw` `!yt` `!so` bangs, `go`/`rs`/`man`/`ap <name>`) |
 | `SUPER + G` | System monitor (btop, floating) |
 
 ## Tools

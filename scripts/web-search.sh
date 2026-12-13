@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Search anything from anywhere (SUPER + Space) → opens in Brave and focuses it.
-#   type words            Brave Search
+# Search anything from anywhere (SUPER + Space) → opens in Firefox and focuses it.
+#   type words            Brave Search (works in any browser; it is what makes the !bangs work)
 #   type a URL/domain     opens it directly       (github.com/foo, localhost:8080, https://…)
 #   !bang words           Brave Search bangs:     !g google · !gh github · !aw arch wiki
 #                         !yt youtube · !so stackoverflow · !w wikipedia · !mdn · !npm · !pypi
@@ -10,7 +10,7 @@
 set -uo pipefail
 . "$(dirname "$(readlink -f "$0")")/lib.sh"
 need rofi
-BROWSER="${NS_BROWSER:-brave}"
+BROWSER="${NS_BROWSER:-firefox}"
 command -v "$BROWSER" >/dev/null || BROWSER=xdg-open
 HIST="$STATE/search-history"; touch "$HIST"
 
@@ -43,5 +43,5 @@ esac
 
 [[ -n "${NS_DRY:-}" ]] && { printf '%s\n' "$url"; exit 0; }   # testing: print, don't open
 setsid -f "$BROWSER" "$url" >/dev/null 2>&1
-# bring the browser window forward (Brave opens the tab in its existing window)
-( sleep 0.4; hyprctl dispatch 'hl.dsp.focus({ window = "class:^(brave-browser)$" })' >/dev/null 2>&1 ) &
+# bring the browser window forward (Firefox opens the tab in its existing window)
+( sleep 0.4; hyprctl dispatch 'hl.dsp.focus({ window = "class:^(firefox)$" })' >/dev/null 2>&1 ) &

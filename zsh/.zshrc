@@ -8,7 +8,7 @@ typeset -U path PATH
 path=("$HOME/.local/bin" "$HOME/.npm-global/bin" "$HOME/go/bin" "$HOME/.cargo/bin" $path)
 export PATH
 
-export EDITOR=nvim VISUAL=nvim PAGER=less LESS='-R -F -i'
+export EDITOR=nvim VISUAL=nvim BROWSER=firefox PAGER=less LESS='-R -F -i'
 export MANPAGER="sh -c 'col -bx | bat -l man -p'" MANROFFOPT="-c"
 export GOPATH="$HOME/go"
 

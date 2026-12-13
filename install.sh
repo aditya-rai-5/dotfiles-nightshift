@@ -106,6 +106,14 @@ else
     ok "wallpaper: $(readlink -f "$STATE/wallpaper.png" | sed "s|^$HOME|~|")"
 fi
 ((DRY)) || mkdir -p "$HOME/Pictures/Screenshots"
+# Firefox opens every link: xdg-open, terminals, Electron apps (VS Code, Discord…), gh, lazygit
+if [[ -f /usr/share/applications/firefox.desktop ]] && command -v xdg-mime >/dev/null; then
+    do_ xdg-mime default firefox.desktop text/html application/xhtml+xml \
+        x-scheme-handler/http x-scheme-handler/https x-scheme-handler/about x-scheme-handler/unknown
+    ok "default browser: Firefox"
+else
+    warn "firefox not installed: default browser not set (sudo pacman -S firefox)"
+fi
 
 # ── 5. validate ────────────────────────────────────────────────────────────
 c "Validation"

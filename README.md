@@ -94,11 +94,15 @@ Turn the window glow off in `hypr/hyprland.lua` (`decoration.glow.enabled = fals
   screen size (`generate 42` for a specific seed).
 * `wallpaper.sh set /path/to/image.png` for any image. The lock screen uses the same image.
 
-## Brave
-Brave (`brave-bin`, AUR, so not in `packages.txt`) is the browser for `SUPER+B` and `SUPER+Space`.
-Vertical tabs on the right are Brave's own feature, switched on by `scripts/brave-setup.sh`
-(close Brave first). The same switches are in Brave → Settings → Appearance → Tabs.
-In Brave: `Ctrl+Shift+A` searches your open tabs, `Ctrl+L` the address bar.
+## Browser: Firefox
+Firefox is the browser for `SUPER+B` and `SUPER+Space`, and the default for every link
+(`xdg-open`, terminal links, VS Code/Electron apps, `gh`): `install.sh` sets it with `xdg-mime`,
+Hyprland and zsh export `BROWSER=firefox`. Check: `xdg-mime query default x-scheme-handler/https`.
+To use another browser, change `browser` at the top of `hypr/hyprland.lua`, `BROWSER` in
+`zsh/.zshrc`, and the `xdg-mime` line in `install.sh` (its `.desktop` name).
+In Firefox: `Ctrl+Shift+A` add-ons, `Ctrl+L` address bar, `Ctrl+Tab` switch tabs.
+
+Brave is no longer used, but `scripts/brave-setup.sh` (vertical tabs on the right) still works if you go back to it.
 
 ## Customizing keybindings
 All binds are in the KEYBINDINGS section of `hypr/hyprland.lua`, one line each:
@@ -118,8 +122,8 @@ Full list: [docs/keybindings.md](docs/keybindings.md). Neovim (every key + how t
 | `powermenu.sh` | lock / suspend / log out / reboot / shut down (confirms the last three) | `SUPER+SHIFT+Escape`, ⏻ |
 | `keybinds.sh` | searchable list of all described binds, read live from Hyprland | `SUPER+/` |
 | `overview.sh [--daemon]` | workspace overview: grid of all workspaces with live window previews (Quickshell, `quickshell/overview/`); rofi window list if quickshell is missing | `SUPER+D` |
-| `web-search.sh` | rofi search box → Brave: words go to Brave Search, URLs/domains open directly, `!bangs`, `go`/`rs`/`man`/`ap <name>` shortcuts; remembers recent searches | `SUPER+Space` |
-| `brave-setup.sh [--check\|--undo]` | Brave vertical tabs on the right (edits only those keys in the profile, saves a copy first, refuses while Brave runs) | — |
+| `web-search.sh` | rofi search box → Firefox: words go to Brave Search, URLs/domains open directly, `!bangs`, `go`/`rs`/`man`/`ap <name>` shortcuts; remembers recent searches | `SUPER+Space` |
+| `brave-setup.sh [--check\|--undo]` | (only if you use Brave) vertical tabs on the right (edits only those keys in the profile, saves a copy first, refuses while Brave runs) | — |
 | `system-info.sh` | host, kernel, load, temperature, RAM, disk, battery, IP, docker | `SUPER+I` |
 | `waybar/scripts/containers.sh` | running container count; hidden (and never starts dockerd) when Docker is off | waybar, every 15 s |
 | `lib.sh` | shared helpers: `need` (missing-command notification), `notify`, `menu` | — |
