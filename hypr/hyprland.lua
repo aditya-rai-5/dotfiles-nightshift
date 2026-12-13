@@ -16,7 +16,7 @@ local SCRIPTS  = NS .. "/scripts"
 local terminal    = "kitty"
 local launcher    = "pkill -x rofi || rofi -show drun"   -- pressing it again closes rofi
 local fileManager = "kitty --class yazi -e yazi"
-local browser     = "brave"                         -- Brave (vertical tabs on the right: scripts/brave-setup.sh)
+local browser     = "firefox"                       -- also the system default for links (install.sh sets it)
 
 -- Palette (same as themes/colors.md) -------------------------------------
 local C = {
@@ -41,6 +41,7 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 hl.env("SDL_VIDEODRIVER", "wayland,x11")
 hl.env("TERMINAL", terminal)
+hl.env("BROWSER", browser)                                -- apps that read $BROWSER
 
 -- ══ AUTOSTART ════════════════════════════════════════════════════════════
 -- Only what has to stay running. Everything else (launcher, lock, menus,
@@ -186,8 +187,8 @@ bind("SUPER + SHIFT + Return", run("kitty --class float"),           "Apps: Floa
 bind("SUPER + SUPER_L",        run(launcher),                        "Apps: Launcher (tap SUPER)", { release = true })
 bind("SUPER + SUPER_R",        run(launcher),                        "Apps: Launcher (tap SUPER)", { release = true })
 bind("SUPER + E",              run(fileManager),                     "Apps: File manager (yazi)")
-bind("SUPER + B",              run(browser),                         "Apps: Browser (Brave)")
-bind("SUPER + Space",          run(SCRIPTS .. "/web-search.sh"),      "Apps: Search the web (Brave)")
+bind("SUPER + B",              run(browser),                         "Apps: Browser (Firefox)")
+bind("SUPER + Space",          run(SCRIPTS .. "/web-search.sh"),      "Apps: Search the web (Firefox)")
 bind("SUPER + G",              run("kitty --class sysmon -e btop"),  "Apps: System monitor (btop)")
 
 -- Desktop tools
