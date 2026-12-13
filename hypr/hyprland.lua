@@ -165,7 +165,7 @@ hl.window_rule({ match = { pin = 1 }, border_color = rgba(C.green) })
 
 -- Launcher, pickers and notifications appear instantly
 hl.layer_rule({ match = { namespace = "rofi" },         no_anim = true })
-hl.layer_rule({ match = { namespace = "nightshift-overview" }, no_anim = true })  -- animates itself
+hl.layer_rule({ match = { namespace = "nightshift-(overview|osd|clock)" }, no_anim = true })  -- animate themselves
 hl.layer_rule({ match = { namespace = "selection" },    no_anim = true })
 hl.layer_rule({ match = { namespace = "hyprpicker" },   no_anim = true })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, animation = "slide right" })
@@ -260,12 +260,14 @@ bind("SUPER + S",           hl.dsp.workspace.toggle_special("scratch"),       "W
 bind("SUPER + SHIFT + A",   hl.dsp.window.move({ workspace = "special:scratch" }), "Workspace: Send window to scratchpad")
 
 -- Volume, brightness, media (work on the lock screen too)
+-- The volume pop-up follows PipeWire by itself; brightness tells it after changing.
+local osd_brightness = " && qs -p " .. NS .. "/quickshell/overview ipc call osd brightness"
 bind("XF86AudioRaiseVolume",  run("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), "Media: Volume up",   media)
 bind("XF86AudioLowerVolume",  run("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        "Media: Volume down", media)
 bind("XF86AudioMute",         run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),       "Media: Mute",        { locked = true })
 bind("XF86AudioMicMute",      run("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),     "Media: Mute mic",    { locked = true })
-bind("XF86MonBrightnessUp",   run("brightnessctl -e4 -n2 set 5%+"),                    "Media: Brightness up",   media)
-bind("XF86MonBrightnessDown", run("brightnessctl -e4 -n2 set 5%-"),                    "Media: Brightness down", media)
+bind("XF86MonBrightnessUp",   run("brightnessctl -e4 -n2 set 5%+" .. osd_brightness), "Media: Brightness up",   media)
+bind("XF86MonBrightnessDown", run("brightnessctl -e4 -n2 set 5%-" .. osd_brightness), "Media: Brightness down", media)
 bind("XF86AudioPlay",         run("playerctl play-pause"), "Media: Play/pause", { locked = true })
 bind("XF86AudioPause",        run("playerctl play-pause"), "Media: Play/pause", { locked = true })
 bind("XF86AudioNext",         run("playerctl next"),       "Media: Next",       { locked = true })

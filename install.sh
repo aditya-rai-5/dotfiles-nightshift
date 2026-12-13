@@ -152,7 +152,7 @@ else warn "rofi not installed: config.rasi not checked"; fi
 
 c "Programs NIGHTSHIFT starts"
 for b in kitty rofi waybar swaync swaybg hypridle hyprlock cliphist wl-paste grim slurp satty hyprpicker \
-         brightnessctl wpctl playerctl qs jq yazi btop nvim tmux zsh starship lazygit lazydocker pavucontrol \
+         brightnessctl wpctl playerctl qs cava jq yazi btop nvim tmux zsh starship lazygit lazydocker pavucontrol \
          /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 gnome-keyring-daemon; do
     command -v "$b" >/dev/null 2>&1 && ok "$b" || warn "missing: $b"
 done

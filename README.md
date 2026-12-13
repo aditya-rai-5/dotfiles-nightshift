@@ -93,6 +93,24 @@ Turn the window glow off in `hypr/hyprland.lua` (`decoration.glow.enabled = fals
 * `~/.config/nightshift/scripts/wallpaper.sh generate` renders a **new random city** at your
   screen size (`generate 42` for a specific seed).
 * `wallpaper.sh set /path/to/image.png` for any image. The lock screen uses the same image.
+* The big clock on the wallpaper (same style as the lock screen) is `quickshell/overview/DesktopClock.qml`:
+  change size, position or date format there; delete the `DesktopClock {}` line in `shell.qml` to hide it.
+  It sits under every window, so you see it on empty workspaces. Under it: a greeting, and while music
+  or a video plays (Spotify, Firefox, mpv…), a now-playing card with previous / play-pause / next.
+
+## Audio visualizer
+While sound plays, neon bars dance on the grid "floor" at the bottom of the wallpaper
+(`quickshell/overview/Visualizer.qml`, analysis by `cava` with `quickshell/overview/cava.conf`).
+cava only runs while something plays. Change `floorFraction` (how high the floor is: 0.2 = bottom
+20% of the screen, made for nightcity.png), and `bars` / `framerate` in `cava.conf`.
+Delete the `Visualizer {}` line in `quickshell/overview/shell.qml` to turn it off.
+A mini version sits next to the clock in waybar (`waybar/scripts/cava.sh` + `cava.conf`), hidden while
+nothing plays; remove `"custom/cava"` from `modules-center` in `waybar/config.jsonc` to drop it.
+
+## Volume / brightness pop-up
+Changing volume, mic mute or brightness shows a pill at the bottom of the screen for ~1.5 s
+(`quickshell/overview/Osd.qml`). Volume follows PipeWire, so the keys, scrolling on waybar and
+pavucontrol all show it. Delete the `Osd {}` line in `quickshell/overview/shell.qml` to turn it off.
 
 ## Browser: Firefox
 Firefox is the browser for `SUPER+B` and `SUPER+Space`, and the default for every link

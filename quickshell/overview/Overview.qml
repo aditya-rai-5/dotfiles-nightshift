@@ -315,6 +315,7 @@ PanelWindow {
                                 overview: win
                                 wsId: modelData
                                 selected: win.wsIds.indexOf(modelData) === win.selected
+                                order: win.wsIds.indexOf(modelData)
                             }
                         }
                     }
