@@ -33,6 +33,7 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 |---|---|
 | `SUPER + Escape` | Lock screen |
 | `SUPER + SHIFT + Escape` | Power menu (lock / suspend / log out / reboot / shut down) |
+| `CTRL + SUPER + ALT + SHIFT + Delete` | **Shut down now**, no confirmation (save your work first) |
 | `SUPER + R` | Reload Hyprland config |
 | `SUPER + SHIFT + R` | Restart waybar, reload notifications |
 
@@ -59,7 +60,7 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 |---|---|
 | `SUPER + 1 … 9, 0` | Go to workspace 1 … 10 |
 | `SUPER + SHIFT + 1 … 9, 0` | Send window to workspace 1 … 10 |
-| `SUPER + D` | **Overview of all workspaces** (every window, grouped by workspace; Enter jumps). Again to close |
+| `SUPER + D` | **Overview of all workspaces**: grid with live window previews. Click a window to focus it, click a workspace to go there, drag a window onto another workspace to move it, middle-click to close it, type to search, arrows/Tab + Enter, Esc. Again to close |
 | `SUPER + ALT + → / L` or `SUPER + Page Down` | Next workspace |
 | `SUPER + ALT + ← / H` or `SUPER + Page Up` | Previous workspace |
 | `SUPER + ALT + SHIFT + → / L` | Take the window to the next workspace |
@@ -104,7 +105,8 @@ Volume up/down/mute, mic mute, brightness up/down, play/pause/next/previous keys
 | `prefix d` | Detach |
 
 ## Neovim (LazyVim, leader = `Space`)
-Press `Space` and wait: which-key shows every command. The ones you'll use most:
+Press `Space` and wait: which-key shows every command. The ones you'll use most —
+**every control, plus how to add keymaps / plugins / language servers: [neovim.md](neovim.md)**.
 
 | Keys | Action |
 |---|---|
