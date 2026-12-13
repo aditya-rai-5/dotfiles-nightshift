@@ -9,6 +9,20 @@ Item {
     required property var overview
     required property int wsId
     property bool selected: false
+    property int order: 0                    // position in the grid, for the staggered entrance
+
+    // entrance: cards fade and grow in one after another
+    property real enter: 0
+    SequentialAnimation on enter {
+        PauseAnimation { duration: card.order * 28 }
+        NumberAnimation { from: 0; to: 1; duration: 240; easing.type: Easing.OutCubic }
+    }
+    transform: Scale {
+        origin.x: card.width / 2
+        origin.y: card.height / 2
+        xScale: 0.94 + 0.06 * card.enter
+        yScale: 0.94 + 0.06 * card.enter
+    }
 
     readonly property var windows: overview.windowsOn(wsId)
     readonly property bool current: wsId === overview.focusedWs
@@ -17,8 +31,10 @@ Item {
 
     width: overview.cardW
     height: overview.cardH + overview.labelH
-    opacity: hasMatch ? 1 : 0.35
-    Behavior on opacity { NumberAnimation { duration: Theme.animMs } }
+    // dimmed when the search matches nothing here (animated), times the entrance
+    property real matchOpacity: hasMatch ? 1 : 0.35
+    Behavior on matchOpacity { NumberAnimation { duration: Theme.animMs } }
+    opacity: matchOpacity * enter
 
     // label: number · window count
     Row {

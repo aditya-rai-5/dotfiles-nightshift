@@ -34,6 +34,8 @@ Item {
     width: known ? Math.max(24, Math.round(ipc.size[0] * sx)) : 0
     height: known ? Math.max(24, Math.round(ipc.size[1] * sy)) : 0
     z: hovered ? 10 : 0
+    scale: hovered ? 1.04 : 1
+    Behavior on scale { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     opacity: isDragged ? 0.3 : match ? 1 : 0.18
     Behavior on opacity { NumberAnimation { duration: Theme.animMs } }
 

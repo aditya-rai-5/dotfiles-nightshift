@@ -95,7 +95,13 @@ Turn the window glow off in `hypr/hyprland.lua` (`decoration.glow.enabled = fals
 * `wallpaper.sh set /path/to/image.png` for any image. The lock screen uses the same image.
 * The big clock on the wallpaper (same style as the lock screen) is `quickshell/overview/DesktopClock.qml`:
   change size, position or date format there; delete the `DesktopClock {}` line in `shell.qml` to hide it.
-  It sits under every window, so you see it on empty workspaces.
+  It sits under every window, so you see it on empty workspaces. Under it: a greeting, and while music
+  or a video plays (Spotify, Firefox, mpv…), a now-playing card with previous / play-pause / next.
+
+## Volume / brightness pop-up
+Changing volume, mic mute or brightness shows a pill at the bottom of the screen for ~1.5 s
+(`quickshell/overview/Osd.qml`). Volume follows PipeWire, so the keys, scrolling on waybar and
+pavucontrol all show it. Delete the `Osd {}` line in `quickshell/overview/shell.qml` to turn it off.
 
 ## Browser: Firefox
 Firefox is the browser for `SUPER+B` and `SUPER+Space`, and the default for every link

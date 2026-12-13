@@ -73,6 +73,20 @@ tooltip label { color: @text; font-weight: 500; }
 #workspaces button.urgent { color: @error; background: alpha(@error, 0.15); }
 #workspaces button:hover { background: alpha(@surface, 0.9); color: @cyan; }
 
+/* hover: a soft pill behind any clickable module */
+#custom-logo, #clock, #custom-containers, #cpu, #memory, #network, #pulseaudio,
+#backlight, #custom-notifications, #custom-power {
+    transition: background-color 120ms ease, color 120ms ease;
+}
+/* rounded only where there is no separator line on the left */
+#custom-logo, #clock, #custom-notifications, #custom-power { border-radius: 6px; }
+#custom-logo:hover, #clock:hover, #custom-containers:hover, #cpu:hover, #memory:hover,
+#network:hover, #pulseaudio:hover, #backlight:hover, #custom-notifications:hover {
+    background: alpha(@surface, 0.95);
+}
+#custom-notifications:hover { color: @cyan; }
+#custom-power:hover { background: alpha(@error, 0.14); }
+
 #window { color: @muted; font-weight: 500; }
 window#waybar.empty #window { color: transparent; }
 
@@ -89,7 +103,8 @@ window#waybar.empty #window { color: transparent; }
 
 #cpu.warning, #memory.warning, #battery.warning { color: @warning; }
 #cpu.critical, #memory.critical, #temperature.critical, #battery.critical:not(.charging) { color: @error; }
-#battery.charging, #battery.plugged { color: @cyan; }
+#battery.charging, #battery.plugged { color: @cyan; text-shadow: 0 0 6px alpha(@cyan, 0.5); }
+#battery.critical:not(.charging) { background: alpha(@error, 0.16); border-radius: 6px; }
 #network.disconnected, #pulseaudio.muted { color: @muted; }
 #custom-containers.idle { color: @muted; }
 
