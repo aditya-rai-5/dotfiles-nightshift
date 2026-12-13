@@ -261,7 +261,7 @@ bind("SUPER + SHIFT + A",   hl.dsp.window.move({ workspace = "special:scratch" }
 
 -- Volume, brightness, media (work on the lock screen too)
 -- The volume pop-up follows PipeWire by itself; brightness tells it after changing.
-local osd_brightness = " && qs -p " .. NS .. "/quickshell/overview ipc call osd brightness"
+local osd_brightness = " && " .. SCRIPTS .. "/qs-ipc.sh osd brightness"
 bind("XF86AudioRaiseVolume",  run("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), "Media: Volume up",   media)
 bind("XF86AudioLowerVolume",  run("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        "Media: Volume down", media)
 bind("XF86AudioMute",         run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),       "Media: Mute",        { locked = true })

@@ -17,14 +17,8 @@ if command -v qs >/dev/null 2>&1 && [[ -f "$QS_CFG/shell.qml" ]]; then
     start() { qsc --no-duplicate --daemonize >/dev/null 2>&1; }
 
     if [[ ${1:-} == --daemon ]]; then start; exit 0; fi
-    qsc ipc call overview toggle >/dev/null 2>&1 && exit 0
-
-    # not running yet (or crashed): start it and open as soon as it answers
-    start
-    for _ in {1..40}; do
-        qsc ipc call overview open >/dev/null 2>&1 && exit 0
-        sleep 0.05
-    done
+    # qs-ipc.sh restarts Quickshell if it isn't running or lost the overview, then retries
+    "$(dirname "$(readlink -f "$0")")/qs-ipc.sh" overview toggle && exit 0
     notify "Overview" "Quickshell overview didn't start; showing the list. Log: qs log -p $QS_CFG" normal
 fi
 [[ ${1:-} == --daemon ]] && exit 0

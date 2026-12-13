@@ -106,7 +106,7 @@ cava only runs while something plays. Change `floorFraction` (how high the floor
 Delete the `Visualizer {}` line in `quickshell/overview/shell.qml` to turn it off.
 A mini version sits next to the clock in waybar (`waybar/scripts/cava.sh` + `cava.conf`), hidden while
 nothing plays; remove `"custom/cava"` from `modules-center` in `waybar/config.jsonc` to drop it.
-**Click it** for the now-playing panel (`quickshell/overview/MediaPopup.qml`): art, title, artist, which app
+Next to it a ♪ icon (⏸ when paused) stays while a player is open. **Click either** for the now-playing panel (`quickshell/overview/MediaPopup.qml`): art, title, artist, which app
 is playing, a seek bar (click to jump), previous / play-pause / next and **open** (jumps to the app's window);
 several players get chips to switch. Right-click: play/pause · scroll: previous/next track · Esc or click outside closes.
 
@@ -142,6 +142,7 @@ Full list: [docs/keybindings.md](docs/keybindings.md). Neovim (every key + how t
 | `wallpaper.sh restore\|set\|pick\|generate` | swaybg wallpaper, remembered across logins | autostart, `SUPER+W` |
 | `powermenu.sh` | lock / suspend / log out / reboot / shut down (confirms the last three) | `SUPER+SHIFT+Escape`, ⏻ |
 | `keybinds.sh` | searchable list of all described binds, read live from Hyprland | `SUPER+/` |
+| `qs-ipc.sh <target> <function>` | talk to the Quickshell daemon (overview, OSD, media panel); restarts it and retries if it is down or lost a part | waybar clicks, brightness keys, `overview.sh` |
 | `overview.sh [--daemon]` | workspace overview: grid of all workspaces with live window previews (Quickshell, `quickshell/overview/`); rofi window list if quickshell is missing | `SUPER+D` |
 | `web-search.sh` | rofi search box → Firefox: words go to Brave Search, URLs/domains open directly, `!bangs`, `go`/`rs`/`man`/`ap <name>` shortcuts, `chatgpt`/`gpt`/`claude`/`gemini <question>` asks that AI; remembers recent searches | `SUPER+Space` |
 | `brave-setup.sh [--check\|--undo]` | (only if you use Brave) vertical tabs on the right (edits only those keys in the profile, saves a copy first, refuses while Brave runs) | — |

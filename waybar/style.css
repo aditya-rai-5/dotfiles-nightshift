@@ -107,6 +107,16 @@ window#waybar.empty #window { color: transparent; }
 }
 
 #custom-cava:hover { background: alpha(@surface, 0.95); }
+#custom-media {
+    padding: 0 6px 0 8px;
+    margin: 4px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background-color 120ms ease;
+}
+#custom-media.playing { color: @purple; text-shadow: 0 0 6px alpha(@purple, 0.6); }
+#custom-media.paused  { color: @muted; }
+#custom-media:hover   { background: alpha(@surface, 0.95); color: @cyan; }
 
 /* system status: green; info: cyan */
 #cpu, #memory, #temperature { color: @green; }

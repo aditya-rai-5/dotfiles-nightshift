@@ -7,7 +7,7 @@
   "reload_style_on_change": true,
 
   "modules-left":   ["custom/logo", "hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["clock", "custom/cava"],
+  "modules-center": ["clock", "custom/media", "custom/cava"],
   "modules-right":  ["custom/containers", "cpu", "memory", "temperature", "network",
                      "pulseaudio", "backlight", "battery", "tray", "custom/notifications", "custom/power"],
 
@@ -73,6 +73,17 @@
     }
   },
 
+  // Music icon while a player has a track (also when paused); click: cover + controls panel.
+  "custom/media": {
+    "exec": "~/.config/waybar/scripts/media.sh",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "~/.config/nightshift/scripts/qs-ipc.sh media toggle",
+    "on-click-right": "playerctl play-pause",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next"
+  },
+
   // Mini audio visualizer: only visible while sound plays (scripts/cava.sh + cava.conf).
   "custom/cava": {
     "exec": "~/.config/waybar/scripts/cava.sh",
@@ -81,7 +92,7 @@
     "tooltip": false,
     "restart-interval": 5,
     // click: now-playing panel (quickshell/overview/MediaPopup.qml) · right-click: play/pause
-    "on-click": "qs -p ~/.config/nightshift/quickshell/overview ipc call media toggle",
+    "on-click": "~/.config/nightshift/scripts/qs-ipc.sh media toggle",
     "on-click-right": "playerctl play-pause",
     "on-scroll-up": "playerctl previous",
     "on-scroll-down": "playerctl next"
