@@ -165,7 +165,7 @@ hl.window_rule({ match = { pin = 1 }, border_color = rgba(C.green) })
 
 -- Launcher, pickers and notifications appear instantly
 hl.layer_rule({ match = { namespace = "rofi" },         no_anim = true })
-hl.layer_rule({ match = { namespace = "nightshift-(overview|osd|clock)" }, no_anim = true })  -- animate themselves
+hl.layer_rule({ match = { namespace = "nightshift-(overview|osd|clock|media)" }, no_anim = true })  -- animate themselves
 hl.layer_rule({ match = { namespace = "selection" },    no_anim = true })
 hl.layer_rule({ match = { namespace = "hyprpicker" },   no_anim = true })
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, animation = "slide right" })

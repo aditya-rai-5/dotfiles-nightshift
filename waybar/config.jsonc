@@ -79,7 +79,12 @@
     "format": "{}",
     "escape": false,
     "tooltip": false,
-    "restart-interval": 5
+    "restart-interval": 5,
+    // click: now-playing panel (quickshell/overview/MediaPopup.qml) · right-click: play/pause
+    "on-click": "qs -p ~/.config/nightshift/quickshell/overview ipc call media toggle",
+    "on-click-right": "playerctl play-pause",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next"
   },
 
   // Shows running containers only while the Docker daemon is up; hidden otherwise.
