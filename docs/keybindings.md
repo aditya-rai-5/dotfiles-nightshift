@@ -33,6 +33,7 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 |---|---|
 | `SUPER + Escape` | Lock screen |
 | `SUPER + SHIFT + Escape` | Power menu (lock / suspend / log out / reboot / shut down) |
+| `CTRL + SUPER + ALT + SHIFT + Delete` | **Shut down now**, no confirmation (save your work first) |
 | `SUPER + R` | Reload Hyprland config |
 | `SUPER + SHIFT + R` | Restart waybar, reload notifications |
 
@@ -104,7 +105,8 @@ Volume up/down/mute, mic mute, brightness up/down, play/pause/next/previous keys
 | `prefix d` | Detach |
 
 ## Neovim (LazyVim, leader = `Space`)
-Press `Space` and wait: which-key shows every command. The ones you'll use most:
+Press `Space` and wait: which-key shows every command. The ones you'll use most —
+**every control, plus how to add keymaps / plugins / language servers: [neovim.md](neovim.md)**.
 
 | Keys | Action |
 |---|---|

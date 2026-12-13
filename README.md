@@ -107,7 +107,7 @@ All binds are in the KEYBINDINGS section of `hypr/hyprland.lua`, one line each:
     --    keys              action         description (shown by SUPER + /)
 
 Change the keys, save, press `SUPER + R`. Check for clashes with `SUPER + /`.
-Full list: [docs/keybindings.md](docs/keybindings.md).
+Full list: [docs/keybindings.md](docs/keybindings.md). Neovim (every key + how to add plugins/keymaps): [docs/neovim.md](docs/neovim.md).
 
 ## Scripts (`scripts/`)
 | Script | Does | Bound to |

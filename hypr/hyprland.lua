@@ -206,6 +206,8 @@ bind("SUPER + slash",          run(SCRIPTS .. "/keybinds.sh"),          "Tools: 
 -- Session
 bind("SUPER + Escape",         run("loginctl lock-session"),            "Session: Lock screen")
 bind("SUPER + SHIFT + Escape", run(SCRIPTS .. "/powermenu.sh"),         "Session: Power menu")
+-- all four modifiers + Delete: hard to hit by accident, so it shuts down without asking
+bind("CTRL + SUPER + ALT + SHIFT + Delete", run("systemctl poweroff"), "Session: Shut down now (no confirm)")
 bind("SUPER + R",              hl.dsp.reload_config(),                  "Session: Reload Hyprland config")
 bind("SUPER + SHIFT + R",      run("pkill -x waybar; waybar & swaync-client -R -rs"), "Session: Restart bar + reload notifications")
 
