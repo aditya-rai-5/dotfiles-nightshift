@@ -80,16 +80,66 @@
 .widget-dnd > switch:checked { background: @purple; }
 .widget-dnd > switch slider { background: @text; border-radius: 10px; }
 
-.widget-buttons-grid { margin: 6px 0; padding: 4px; }
-.widget-buttons-grid > flowbox > flowboxchild > button {
-    background: @bg2; color: @cyan; border-radius: 6px;
-    min-width: 44px; min-height: 40px;
+/* quick toggles: Wi-Fi, Bluetooth, Airplane, Mic, Night light, Caffeine */
+.widget-buttons-grid { margin: 4px 0; padding: 2px; }
+.widget-buttons-grid flowboxchild > button {
+    background: @bg2; color: @text; border-radius: 8px;
+    min-height: 40px; padding: 0 6px;
+    border: 1px solid alpha(@muted, 0.15);
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.widget-buttons-grid flowboxchild > button label { font-size: 12.5px; font-weight: 600; }
+.widget-buttons-grid flowboxchild > button:hover {
+    background: @surface; color: @cyan; border-color: alpha(@cyan, 0.6);
+}
+/* a toggle that is ON: purple fill, like the active workspace */
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+    background: alpha(@purple, 0.22); color: @text;
+    border-color: @purple;
+    box-shadow: inset 0 -2px @purple;
+}
+.widget-buttons-grid flowboxchild > button.toggle:checked:hover { background: alpha(@purple, 0.32); }
+
+/* action row: icons only, a bit bigger */
+.widget-buttons-grid.actions flowboxchild > button { min-height: 40px; }
+.widget-buttons-grid.actions flowboxchild > button label { font-size: 18px; font-weight: 400; color: @cyan; }
+.widget-buttons-grid.actions flowboxchild > button:hover label { color: @green; }
+
+/* volume + brightness sliders */
+.widget-volume, .widget-backlight {
+    background: @bg2; border-radius: 8px; margin: 4px 6px; padding: 6px 10px;
+    border: 1px solid alpha(@muted, 0.12);
+}
+.widget-volume > box > label, .widget-backlight > label { color: @cyan; font-size: 16px; min-width: 22px; }
+.widget-volume scale, .widget-backlight scale { margin: 0 4px; }
+.widget-volume trough, .widget-backlight trough {
+    background: @surface; border-radius: 4px; min-height: 6px; border: none;
+}
+.widget-volume highlight, .widget-backlight highlight {
+    background: linear-gradient(to right, @purple, @cyan); border-radius: 4px; border: none;
+}
+.widget-volume slider, .widget-backlight slider {
+    background: @text; min-width: 14px; min-height: 14px; border-radius: 7px; margin: -5px 0;
+    box-shadow: 0 0 6px alpha(@cyan, 0.6); border: none;
+}
+.widget-volume > box > button { background: @surface; color: @text; border-radius: 6px; min-width: 26px; }
+.widget-volume > box > button:hover { color: @cyan; }
+.per-app-volume { background: alpha(@surface, 0.6); border-radius: 8px; margin: 6px 0 2px; padding: 4px; }
+.per-app-volume row label { color: @muted; font-size: 11.5px; }
+
+/* power profile menu */
+.widget-menubar { margin: 4px 0; }
+.widget-menubar > .menu-button-bar > .widget-menubar-container button,
+.widget-menubar > box > .menu-button-bar > box > button {
+    background: @bg2; color: @text; border-radius: 8px; padding: 6px 12px;
     border: 1px solid alpha(@muted, 0.15);
 }
-.widget-buttons-grid > flowbox > flowboxchild > button label { font-size: 19px; }
-.widget-buttons-grid > flowbox > flowboxchild > button:hover {
-    background: @surface; color: @green; border-color: @green;
+.widget-menubar > .menu-button-bar > .widget-menubar-container button:hover { color: @cyan; border-color: alpha(@cyan, 0.6); }
+.widget-menubar > revealer * button {
+    background: @bg2; color: @text; border-radius: 8px; padding: 6px 12px;
+    border: 1px solid alpha(@muted, 0.12);
 }
+.widget-menubar > revealer * button:hover { background: @surface; color: @green; border-color: @green; }
 
 .widget-mpris { margin: 6px 0; }
 .widget-mpris-player { background: @bg2; border-radius: 6px; padding: 8px; }

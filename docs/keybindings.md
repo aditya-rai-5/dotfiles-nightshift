@@ -25,7 +25,9 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 | `SUPER + SHIFT + C` | Color picker → clipboard |
 | `SUPER + W` | Pick wallpaper |
 | `SUPER + I` | System info notification |
-| `SUPER + N` | Notification center |
+| `SUPER + N` | **Sidebar**: Wi-Fi / Bluetooth / Airplane / Mic / Night light / Caffeine toggles, volume + brightness sliders, power profile, Wi-Fi + Bluetooth pickers, media, notifications |
+| `SUPER + SHIFT + B` | Bluetooth devices (connect, pair, scan, on/off) — also: click the ᛒ in the bar |
+| `SUPER + SHIFT + W` | Wi-Fi networks (connect, password, on/off) — also: click the network in the bar |
 | `SUPER + /` | Show all keybinds |
 
 ## Session

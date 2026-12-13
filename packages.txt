@@ -45,6 +45,7 @@ satty                      # screenshot annotation
 quickshell                 # SUPER+D workspace overview with live previews (quickshell/overview/)
 cava                       # audio visualizer on the wallpaper floor (quickshell/overview/Visualizer.qml)
 hyprpicker                 # color picker
+hyprsunset                 # night light toggle in the sidebar (scripts/toggle.sh nightlight)
 brightnessctl
 pavucontrol                # audio mixer (click on the volume module)
 ttf-jetbrains-mono-nerd

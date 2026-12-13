@@ -35,12 +35,12 @@ tooltip label { color: @text; font-weight: 500; }
 
 /* every module: same padding, thin separator */
 #custom-logo, #workspaces, #window, #clock, #custom-containers, #cpu, #memory,
-#temperature, #network, #pulseaudio, #backlight, #battery, #tray,
+#temperature, #network, #bluetooth, #pulseaudio, #backlight, #battery, #tray,
 #custom-notifications, #custom-power {
     padding: 0 10px;
     margin: 4px 0;
 }
-#cpu, #memory, #temperature, #network, #pulseaudio, #backlight, #battery, #custom-containers {
+#cpu, #memory, #temperature, #network, #bluetooth, #pulseaudio, #backlight, #battery, #custom-containers {
     border-left: 1px solid alpha(@muted, 0.18);
 }
 
@@ -74,14 +74,14 @@ tooltip label { color: @text; font-weight: 500; }
 #workspaces button:hover { background: alpha(@surface, 0.9); color: @cyan; }
 
 /* hover: a soft pill behind any clickable module */
-#custom-logo, #clock, #custom-containers, #cpu, #memory, #network, #pulseaudio,
+#custom-logo, #clock, #custom-containers, #cpu, #memory, #network, #bluetooth, #pulseaudio,
 #backlight, #custom-notifications, #custom-power {
     transition: background-color 120ms ease, color 120ms ease;
 }
 /* rounded only where there is no separator line on the left */
 #custom-logo, #clock, #custom-notifications, #custom-power { border-radius: 6px; }
 #custom-logo:hover, #clock:hover, #custom-containers:hover, #cpu:hover, #memory:hover,
-#network:hover, #pulseaudio:hover, #backlight:hover, #custom-notifications:hover {
+#network:hover, #bluetooth:hover, #pulseaudio:hover, #backlight:hover, #custom-notifications:hover {
     background: alpha(@surface, 0.95);
 }
 #custom-notifications:hover { color: @cyan; }
@@ -120,7 +120,9 @@ window#waybar.empty #window { color: transparent; }
 
 /* system status: green; info: cyan */
 #cpu, #memory, #temperature { color: @green; }
-#network, #pulseaudio, #backlight, #custom-containers { color: @cyan; }
+#network, #bluetooth, #pulseaudio, #backlight, #custom-containers { color: @cyan; }
+#bluetooth.off, #bluetooth.disabled { color: @muted; }
+#bluetooth.connected { color: @purple; }
 #battery { color: @green; }
 
 #cpu.warning, #memory.warning, #battery.warning { color: @warning; }

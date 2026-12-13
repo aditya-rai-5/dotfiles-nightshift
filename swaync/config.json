@@ -26,9 +26,13 @@
   "script-fail-notify": true,
   "widgets": [
     "title",
-    "dnd",
-    "buttons-grid",
+    "buttons-grid#toggles",
+    "volume",
+    "backlight",
+    "menubar",
+    "buttons-grid#actions",
     "mpris",
+    "dnd",
     "notifications"
   ],
   "widget-config": {
@@ -44,17 +48,113 @@
       "image-size": 56,
       "blur": false
     },
-    "buttons-grid": {
+    "notifications": {
+      "vexpand": true
+    },
+    "buttons-grid#toggles": {
+      "buttons-per-row": 3,
       "actions": [
         {
-          "label": "󰖩",
-          "tooltip": "Wi-Fi (nmtui)",
-          "command": "kitty --class float -e nmtui"
+          "label": "󰖩  Wi-Fi",
+          "type": "toggle",
+          "tooltip": "Wi-Fi on/off (list of networks: button below)",
+          "command": "~/.config/nightshift/scripts/toggle.sh wifi set",
+          "update-command": "~/.config/nightshift/scripts/toggle.sh wifi get",
+          "active": false
+        },
+        {
+          "label": "󰂯  Bluetooth",
+          "type": "toggle",
+          "tooltip": "Bluetooth on/off (devices: button below)",
+          "command": "~/.config/nightshift/scripts/toggle.sh bluetooth set",
+          "update-command": "~/.config/nightshift/scripts/toggle.sh bluetooth get",
+          "active": false
+        },
+        {
+          "label": "󰀝  Airplane",
+          "type": "toggle",
+          "tooltip": "Airplane mode: Wi-Fi and Bluetooth off",
+          "command": "~/.config/nightshift/scripts/toggle.sh airplane set",
+          "update-command": "~/.config/nightshift/scripts/toggle.sh airplane get",
+          "active": false
+        },
+        {
+          "label": "󰍭  Mic off",
+          "type": "toggle",
+          "tooltip": "Mute the microphone",
+          "command": "~/.config/nightshift/scripts/toggle.sh mic set",
+          "update-command": "~/.config/nightshift/scripts/toggle.sh mic get",
+          "active": false
+        },
+        {
+          "label": "󰖔  Night",
+          "type": "toggle",
+          "tooltip": "Night light: warmer screen (hyprsunset, 4500 K)",
+          "command": "~/.config/nightshift/scripts/toggle.sh nightlight set",
+          "update-command": "~/.config/nightshift/scripts/toggle.sh nightlight get",
+          "active": false
+        },
+        {
+          "label": "󰅶  Caffeine",
+          "type": "toggle",
+          "tooltip": "Never lock / turn off the screen / suspend",
+          "command": "~/.config/nightshift/scripts/toggle.sh caffeine set",
+          "update-command": "~/.config/nightshift/scripts/toggle.sh caffeine get",
+          "active": false
+        }
+      ]
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "show-per-app-icon": true,
+      "show-per-app-label": true,
+      "empty-list-label": "no app is playing sound",
+      "expand-button-label": "󰅀",
+      "collapse-button-label": "󰅃"
+    },
+    "backlight": {
+      "label": "󰃠",
+      "device": "nvidia_wmi_ec_backlight",
+      "min": 5
+    },
+    "menubar": {
+      "menu#power": {
+        "label": "󰓅  power profile",
+        "position": "left",
+        "actions": [
+          {
+            "label": "󰾆  power saver  (battery lasts longer)",
+            "command": "~/.config/nightshift/scripts/toggle.sh power set power-saver"
+          },
+          {
+            "label": "󰾅  balanced",
+            "command": "~/.config/nightshift/scripts/toggle.sh power set balanced"
+          },
+          {
+            "label": "󰓅  performance  (fans, heat)",
+            "command": "~/.config/nightshift/scripts/toggle.sh power set performance"
+          }
+        ]
+      }
+    },
+    "buttons-grid#actions": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰤨",
+          "tooltip": "Wi-Fi networks",
+          "command": "sh -c 'swaync-client -cp; ~/.config/nightshift/scripts/wifi.sh'"
+        },
+        {
+          "label": "󰂱",
+          "tooltip": "Bluetooth devices",
+          "command": "sh -c 'swaync-client -cp; ~/.config/nightshift/scripts/bluetooth.sh'"
         },
         {
           "label": "󰕾",
-          "tooltip": "Audio mixer",
-          "command": "pavucontrol"
+          "tooltip": "Audio mixer (outputs, inputs, per app)",
+          "command": "sh -c 'swaync-client -cp; pavucontrol'"
         },
         {
           "label": "󰹑",
@@ -75,12 +175,13 @@
           "label": "⏻",
           "tooltip": "Power menu",
           "command": "sh -c 'swaync-client -cp; ~/.config/nightshift/scripts/powermenu.sh'"
+        },
+        {
+          "label": "󰌌",
+          "tooltip": "All keybinds",
+          "command": "sh -c 'swaync-client -cp; ~/.config/nightshift/scripts/keybinds.sh'"
         }
-      ],
-      "buttons-per-row": 3
-    },
-    "notifications": {
-      "vexpand": true
+      ]
     }
   }
 }

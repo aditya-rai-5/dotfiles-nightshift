@@ -20,7 +20,7 @@ no shadows, nothing running in the background that doesn't have to.
 | Multiplexer | tmux (no plugins) | `tmux/tmux.conf` |
 | Shell + prompt | zsh (no framework) + starship | `zsh/.zshrc`, `starship/starship.toml` |
 | Editor | Neovim + LazyVim (Telescope) | `nvim/` |
-| Files / git / docker TUIs | yazi, lazygit (+ delta), lazydocker | `yazi/`, `lazygit/` |
+| Files / git / docker TUIs | yazi (status bar shows free SSD space: `yazi/init.lua`), lazygit (+ delta), lazydocker | `yazi/`, `lazygit/` |
 | GTK apps | adw-gtk3 recolored | `gtk/gtk.css` |
 | Helper scripts | screenshots, clipboard, wallpaper, power menu, keybind help, system info | `scripts/` |
 
@@ -110,6 +110,17 @@ Next to it a ♪ icon (⏸ when paused) stays while a player is open. **Click ei
 is playing, a seek bar (click to jump), previous / play-pause / next and **open** (jumps to the app's window);
 several players get chips to switch. Right-click: play/pause · scroll: previous/next track · Esc or click outside closes.
 
+## Sidebar (SUPER+N, or the bell in the bar)
+The swaync control center on the right (`swaync/config.json`, `swaync/style.css`):
+* **Toggles**: Wi-Fi, Bluetooth, Airplane mode, Mic off, Night light (warmer screen), Caffeine
+  (no auto lock / screen off / suspend). Lit purple = on. All run `scripts/toggle.sh`.
+* **Sliders**: volume (arrow: per-app volume) and screen brightness. The brightness slider is set to
+  this laptop's `nvidia_wmi_ec_backlight`; on another machine change `backlight.device`
+  (`ls /sys/class/backlight`).
+* **Power profile** menu: power saver / balanced / performance.
+* **Buttons**: Wi-Fi networks, Bluetooth devices, audio mixer, screenshot, wallpaper, lock, power, keybinds.
+* Media player, do-not-disturb, notifications.
+
 ## Volume / brightness pop-up
 Changing volume, mic mute or brightness shows a pill at the bottom of the screen for ~1.5 s
 (`quickshell/overview/Osd.qml`). Volume follows PipeWire, so the keys, scrolling on waybar and
@@ -140,6 +151,9 @@ Full list: [docs/keybindings.md](docs/keybindings.md). Neovim (every key + how t
 | `screenshot.sh area\|screen\|window\|edit` | grim + slurp; copies to clipboard, saves to `~/Pictures/Screenshots`; `edit` opens satty | `SUPER+SHIFT+S`, `Print`, `SHIFT+Print`, `SUPER+Print`, `SUPER+SHIFT+E` |
 | `clipboard.sh [wipe]` | cliphist history in rofi; `wipe` clears it | `SUPER+V` |
 | `wallpaper.sh restore\|set\|pick\|generate` | swaybg wallpaper, remembered across logins | autostart, `SUPER+W` |
+| `toggle.sh <name> get\|set\|on\|off\|flip` | sidebar toggles: `wifi` `bluetooth` `airplane` `mic` `nightlight` `caffeine`; `toggle.sh power get\|set <profile>\|cycle` | sidebar, waybar |
+| `wifi.sh` | rofi Wi-Fi picker (NetworkManager): connect, password, disconnect, on/off, rescan | `SUPER+SHIFT+W`, click network |
+| `bluetooth.sh` | rofi Bluetooth picker: connect / disconnect / pair, scan, on/off, battery % | `SUPER+SHIFT+B`, click ᛒ |
 | `powermenu.sh` | lock / suspend / log out / reboot / shut down (confirms the last three) | `SUPER+SHIFT+Escape`, ⏻ |
 | `keybinds.sh` | searchable list of all described binds, read live from Hyprland | `SUPER+/` |
 | `qs-ipc.sh <target> <function>` | talk to the Quickshell daemon (overview, OSD, media panel); restarts it and retries if it is down or lost a part | waybar clicks, brightness keys, `overview.sh` |

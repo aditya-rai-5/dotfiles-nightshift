@@ -8,7 +8,7 @@
 
   "modules-left":   ["custom/logo", "hyprland/workspaces", "hyprland/window"],
   "modules-center": ["clock", "custom/media", "custom/cava"],
-  "modules-right":  ["custom/containers", "cpu", "memory", "temperature", "network",
+  "modules-right":  ["custom/containers", "cpu", "memory", "temperature", "network", "bluetooth",
                      "pulseaudio", "backlight", "battery", "tray", "custom/notifications", "custom/power"],
 
   "custom/logo": {
@@ -136,7 +136,24 @@
     "format-disconnected": "󰖪 offline",
     "tooltip-format": "{ifname} · {ipaddr}/{cidr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
     "interval": 5,
-    "on-click": "kitty --class float -e nmtui"
+    "on-click": "~/.config/nightshift/scripts/wifi.sh",
+    "on-click-right": "kitty --class float -e nmtui"
+  },
+
+  // Bluetooth: icon (+ device name when connected). click: devices menu · right-click: on/off
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {device_alias}",
+    "format-connected-battery": "󰂱 {device_alias} {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias} · {num_connections} connected",
+    "tooltip-format-off": "Bluetooth off",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias} · {device_battery_percentage}%",
+    "on-click": "~/.config/nightshift/scripts/bluetooth.sh",
+    "on-click-right": "~/.config/nightshift/scripts/toggle.sh bluetooth flip"
   },
 
   "pulseaudio": {

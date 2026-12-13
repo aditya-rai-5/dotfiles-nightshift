@@ -201,7 +201,9 @@ bind("SUPER + SHIFT + E",      run(SCRIPTS .. "/screenshot.sh edit"),   "Tools: 
 bind("SUPER + SHIFT + C",      run("hyprpicker -a"),                    "Tools: Color picker → clipboard")
 bind("SUPER + W",              run(SCRIPTS .. "/wallpaper.sh pick"),    "Tools: Pick wallpaper")
 bind("SUPER + I",              run(SCRIPTS .. "/system-info.sh"),       "Tools: System info")
-bind("SUPER + N",              run("swaync-client -t -sw"),             "Tools: Notification center")
+bind("SUPER + N",              run("swaync-client -t -sw"),             "Tools: Sidebar (toggles, sliders, notifications)")
+bind("SUPER + SHIFT + B",      run(SCRIPTS .. "/bluetooth.sh"),         "Tools: Bluetooth devices")
+bind("SUPER + SHIFT + W",      run(SCRIPTS .. "/wifi.sh"),              "Tools: Wi-Fi networks")
 bind("SUPER + slash",          run(SCRIPTS .. "/keybinds.sh"),          "Tools: Show all keybinds")
 
 -- Session
