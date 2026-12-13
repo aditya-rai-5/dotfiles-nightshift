@@ -7,7 +7,7 @@
   "reload_style_on_change": true,
 
   "modules-left":   ["custom/logo", "hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["clock"],
+  "modules-center": ["clock", "custom/cava"],
   "modules-right":  ["custom/containers", "cpu", "memory", "temperature", "network",
                      "pulseaudio", "backlight", "battery", "tray", "custom/notifications", "custom/power"],
 
@@ -71,6 +71,15 @@
         "today":  "<span color='#39ff14'><b><u>{}</u></b></span>"
       }
     }
+  },
+
+  // Mini audio visualizer: only visible while sound plays (scripts/cava.sh + cava.conf).
+  "custom/cava": {
+    "exec": "~/.config/waybar/scripts/cava.sh",
+    "format": "{}",
+    "escape": false,
+    "tooltip": false,
+    "restart-interval": 5
   },
 
   // Shows running containers only while the Docker daemon is up; hidden otherwise.

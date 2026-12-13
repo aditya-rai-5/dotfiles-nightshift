@@ -96,6 +96,14 @@ window#waybar.empty #window { color: transparent; }
     text-shadow: 0 0 6px alpha(@cyan, 0.45);
 }
 
+/* mini visualizer next to the clock (colors come from the script) */
+#custom-cava {
+    padding: 0 10px 0 2px;
+    margin: 4px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
 /* system status: green; info: cyan */
 #cpu, #memory, #temperature { color: @green; }
 #network, #pulseaudio, #backlight, #custom-containers { color: @cyan; }

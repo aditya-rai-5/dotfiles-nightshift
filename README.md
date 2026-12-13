@@ -104,6 +104,8 @@ While sound plays, neon bars dance on the grid "floor" at the bottom of the wall
 cava only runs while something plays. Change `floorFraction` (how high the floor is: 0.2 = bottom
 20% of the screen, made for nightcity.png), and `bars` / `framerate` in `cava.conf`.
 Delete the `Visualizer {}` line in `quickshell/overview/shell.qml` to turn it off.
+A mini version sits next to the clock in waybar (`waybar/scripts/cava.sh` + `cava.conf`), hidden while
+nothing plays; remove `"custom/cava"` from `modules-center` in `waybar/config.jsonc` to drop it.
 
 ## Volume / brightness pop-up
 Changing volume, mic mute or brightness shows a pill at the bottom of the screen for ~1.5 s
