@@ -122,7 +122,7 @@ Full list: [docs/keybindings.md](docs/keybindings.md). Neovim (every key + how t
 | `powermenu.sh` | lock / suspend / log out / reboot / shut down (confirms the last three) | `SUPER+SHIFT+Escape`, ⏻ |
 | `keybinds.sh` | searchable list of all described binds, read live from Hyprland | `SUPER+/` |
 | `overview.sh [--daemon]` | workspace overview: grid of all workspaces with live window previews (Quickshell, `quickshell/overview/`); rofi window list if quickshell is missing | `SUPER+D` |
-| `web-search.sh` | rofi search box → Firefox: words go to Brave Search, URLs/domains open directly, `!bangs`, `go`/`rs`/`man`/`ap <name>` shortcuts; remembers recent searches | `SUPER+Space` |
+| `web-search.sh` | rofi search box → Firefox: words go to Brave Search, URLs/domains open directly, `!bangs`, `go`/`rs`/`man`/`ap <name>` shortcuts, `chatgpt`/`gpt`/`claude`/`gemini <question>` asks that AI; remembers recent searches | `SUPER+Space` |
 | `brave-setup.sh [--check\|--undo]` | (only if you use Brave) vertical tabs on the right (edits only those keys in the profile, saves a copy first, refuses while Brave runs) | — |
 | `system-info.sh` | host, kernel, load, temperature, RAM, disk, battery, IP, docker | `SUPER+I` |
 | `waybar/scripts/containers.sh` | running container count; hidden (and never starts dockerd) when Docker is off | waybar, every 15 s |
