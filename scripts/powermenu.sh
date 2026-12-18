@@ -6,7 +6,7 @@ need rofi
 confirm() { [[ "$(printf 'no\nyes' | menu "$1?")" == yes ]]; }
 choice=$(printf '%s\n' "󰌾  lock" "󰤄  suspend" "󰍃  log out" "󰜉  reboot" "󰐥  shut down" | menu "power") || exit 0
 case "$choice" in
-*lock)      loginctl lock-session ;;
+*lock)      pidof hyprlock || hyprlock ;;
 *suspend)   systemctl suspend ;;
 *"log out") confirm "log out" && hyprctl dispatch 'hl.dsp.exit()' ;;
 *reboot)    confirm "reboot" && systemctl reboot ;;

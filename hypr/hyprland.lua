@@ -16,6 +16,7 @@ local SCRIPTS  = NS .. "/scripts"
 local terminal    = "kitty"
 local launcher    = "pkill -x rofi || rofi -show drun"   -- pressing it again closes rofi
 local fileManager = "kitty --class yazi -e yazi"
+local lock        = "pidof hyprlock || hyprlock"           -- direct: works even if hypridle is not running
 local browser     = "firefox"                       -- also the system default for links (install.sh sets it)
 
 -- Palette (same as themes/colors.md) -------------------------------------
@@ -220,8 +221,8 @@ bind("SUPER + ALT + P",        run(toggle .. "power cycle"),            "Toggle:
 bind("SUPER + ALT + D",        run("swaync-client -d"),                 "Toggle: Do not disturb")
 
 -- Session
-bind("SUPER + L",              run("loginctl lock-session"),            "Session: Lock screen")
-bind("SUPER + Escape",         run("loginctl lock-session"),            "Session: Lock screen")
+bind("SUPER + L",              run(lock),                               "Session: Lock screen")
+bind("SUPER + Escape",         run(lock),                               "Session: Lock screen")
 bind("SUPER + SHIFT + Escape", run(SCRIPTS .. "/powermenu.sh"),         "Session: Power menu")
 -- all four modifiers + Delete: hard to hit by accident, so it shuts down without asking
 bind("CTRL + SUPER + ALT + SHIFT + Delete", run("systemctl poweroff"), "Session: Shut down now (no confirm)")
