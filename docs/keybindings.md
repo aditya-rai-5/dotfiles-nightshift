@@ -13,6 +13,7 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 | `SUPER + B` | Firefox |
 | `SUPER + Space` | **Search the web** → Firefox (words, URLs, `!gh` `!aw` `!yt` `!so` bangs, `go`/`rs`/`man`/`ap <name>`; start with `chatgpt`/`gpt`, `claude` or `gemini` to ask that AI) |
 | `SUPER + G` | System monitor (btop, floating) |
+| `SUPER + A` | Audio mixer (pavucontrol) |
 
 ## Tools
 | Keys | Action |
@@ -28,34 +29,53 @@ from Hyprland (it shows the description written next to each bind in `hypr/hyprl
 | `SUPER + N` | **Sidebar**: Wi-Fi / Bluetooth / Airplane / Mic / Night light / Caffeine toggles, volume + brightness sliders, power profile, Wi-Fi + Bluetooth pickers, media, notifications |
 | `SUPER + SHIFT + B` | Bluetooth devices (connect, pair, scan, on/off) — also: click the ᛒ in the bar |
 | `SUPER + SHIFT + W` | Wi-Fi networks (connect, password, on/off) — also: click the network in the bar |
+| `SUPER + SHIFT + N` | Dismiss all notifications |
+| `SUPER + SHIFT + M` | Now-playing panel (same as clicking the bar visualizer) |
+| `SUPER + SHIFT + V` | Clear clipboard history |
 | `SUPER + /` | Show all keybinds |
+
+## Quick toggles (`SUPER + ALT + letter`, same switches as the sidebar)
+| Keys | Action |
+|---|---|
+| `SUPER + ALT + N` | Night light |
+| `SUPER + ALT + C` | Caffeine (no auto lock / screen off) |
+| `SUPER + ALT + A` | Airplane mode (Wi-Fi + Bluetooth off) |
+| `SUPER + ALT + M` | Mute microphone |
+| `SUPER + ALT + P` | Cycle power profile (saver → balanced → performance) |
+| `SUPER + ALT + D` | Do not disturb |
 
 ## Session
 | Keys | Action |
 |---|---|
-| `SUPER + Escape` | Lock screen |
+| `SUPER + L` / `SUPER + Escape` | Lock screen |
 | `SUPER + SHIFT + Escape` | Power menu (lock / suspend / log out / reboot / shut down) |
 | `CTRL + SUPER + ALT + SHIFT + Delete` | **Shut down now**, no confirmation (save your work first) |
 | `SUPER + R` | Reload Hyprland config |
 | `SUPER + SHIFT + R` | Restart waybar, reload notifications |
 
-> Why is lock not `SUPER + L`? `SUPER + H/J/K/L` move focus (vim keys). Two actions can't share a key,
-> so lock moved to `SUPER + Escape`.
+> `SUPER + L` locks, so it no longer focuses right: use `SUPER + →` for that.
+> `SUPER + SHIFT + L` (move) and `SUPER + CTRL + L` (resize) still work.
 
 ## Windows
 | Keys | Action |
 |---|---|
 | `SUPER + Q` | Close window |
+| `SUPER + SHIFT + Q` | Force kill window (frozen app) |
 | `SUPER + F` | Fullscreen |
 | `SUPER + M` | Maximize (keeps bar and gaps) |
 | `SUPER + T` | Toggle floating |
 | `SUPER + P` | Pin (floating window shows on every workspace) |
 | `SUPER + O` | Flip split direction |
-| `SUPER + H / J / K / L` (or arrows) | Focus left / down / up / right |
+| `SUPER + C` | Center floating window |
+| `SUPER + U` | Jump to urgent window (or the last one) |
+| `ALT + Tab` | Cycle windows on this workspace |
+| `SUPER + H / J / K` or arrows | Focus left / down / up / right (right is `SUPER + →` only; `SUPER + L` locks) |
 | `SUPER + SHIFT + H / J / K / L` (or arrows) | Move window |
 | `SUPER + CTRL + H / J / K / L` (or arrows) | Resize window (hold to repeat) |
 | `SUPER + left mouse drag` | Move window |
 | `SUPER + right mouse drag` | Resize window |
+| `SUPER + .` / `SUPER + ,` | Focus next / previous monitor |
+| `SUPER + SHIFT + .` / `SUPER + SHIFT + ,` | Send window to next / previous monitor |
 
 ## Workspaces
 | Keys | Action |

@@ -190,6 +190,7 @@ bind("SUPER + E",              run(fileManager),                     "Apps: File
 bind("SUPER + B",              run(browser),                         "Apps: Browser (Firefox)")
 bind("SUPER + Space",          run(SCRIPTS .. "/web-search.sh"),      "Apps: Search the web (Firefox)")
 bind("SUPER + G",              run("kitty --class sysmon -e btop"),  "Apps: System monitor (btop)")
+bind("SUPER + A",              run("pavucontrol"),                   "Apps: Audio mixer (pavucontrol)")
 
 -- Desktop tools
 bind("SUPER + V",              run(SCRIPTS .. "/clipboard.sh"),         "Tools: Clipboard history")
@@ -204,9 +205,22 @@ bind("SUPER + I",              run(SCRIPTS .. "/system-info.sh"),       "Tools: 
 bind("SUPER + N",              run("swaync-client -t -sw"),             "Tools: Sidebar (toggles, sliders, notifications)")
 bind("SUPER + SHIFT + B",      run(SCRIPTS .. "/bluetooth.sh"),         "Tools: Bluetooth devices")
 bind("SUPER + SHIFT + W",      run(SCRIPTS .. "/wifi.sh"),              "Tools: Wi-Fi networks")
+bind("SUPER + SHIFT + N",      run("swaync-client -C"),                 "Tools: Dismiss all notifications")
+bind("SUPER + SHIFT + M",      run(SCRIPTS .. "/qs-ipc.sh media toggle"), "Tools: Now-playing panel")
+bind("SUPER + SHIFT + V",      run(SCRIPTS .. "/clipboard.sh wipe"),    "Tools: Clear clipboard history")
 bind("SUPER + slash",          run(SCRIPTS .. "/keybinds.sh"),          "Tools: Show all keybinds")
 
+-- Quick toggles: SUPER + ALT + letter (same switches as the SUPER+N sidebar)
+local toggle = SCRIPTS .. "/toggle.sh "
+bind("SUPER + ALT + N",        run(toggle .. "nightlight flip"),        "Toggle: Night light")
+bind("SUPER + ALT + C",        run(toggle .. "caffeine flip"),          "Toggle: Caffeine (no auto lock / screen off)")
+bind("SUPER + ALT + A",        run(toggle .. "airplane flip"),          "Toggle: Airplane mode (Wi-Fi + Bluetooth off)")
+bind("SUPER + ALT + M",        run(toggle .. "mic flip"),               "Toggle: Mute microphone")
+bind("SUPER + ALT + P",        run(toggle .. "power cycle"),            "Toggle: Power profile (saver → balanced → performance)")
+bind("SUPER + ALT + D",        run("swaync-client -d"),                 "Toggle: Do not disturb")
+
 -- Session
+bind("SUPER + L",              run("loginctl lock-session"),            "Session: Lock screen")
 bind("SUPER + Escape",         run("loginctl lock-session"),            "Session: Lock screen")
 bind("SUPER + SHIFT + Escape", run(SCRIPTS .. "/powermenu.sh"),         "Session: Power menu")
 -- all four modifiers + Delete: hard to hit by accident, so it shuts down without asking
@@ -216,22 +230,34 @@ bind("SUPER + SHIFT + R",      run("pkill -x waybar; waybar & swaync-client -R -
 
 -- Windows
 bind("SUPER + Q",              hl.dsp.window.close(),                   "Window: Close")
+bind("SUPER + SHIFT + Q",      hl.dsp.window.kill(),                    "Window: Force kill (frozen app)")
 bind("SUPER + F",              hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), "Window: Fullscreen")
 bind("SUPER + M",              hl.dsp.window.fullscreen({ mode = "maximized",  action = "toggle" }), "Window: Maximize")
 bind("SUPER + T",              hl.dsp.window.float({ action = "toggle" }), "Window: Toggle floating")
 bind("SUPER + P",              hl.dsp.window.pin(),                     "Window: Pin (stay on all workspaces)")
 bind("SUPER + O",              hl.dsp.layout("togglesplit"),            "Window: Flip split direction")
+bind("SUPER + C",              hl.dsp.window.center(),                  "Window: Center (floating)")
+bind("SUPER + U",              hl.dsp.focus({ urgent_or_last = true }), "Window: Jump to urgent / last window")
+bind("ALT + Tab",              hl.dsp.window.cycle_next(),              "Window: Cycle windows on this workspace")
 
--- Focus / move / resize: vim keys and arrow keys
+-- Focus / move / resize: vim keys and arrow keys.
+-- SUPER+L is the lock screen, so focus right is SUPER+Right (SHIFT/CTRL+L still move/resize).
 local keys = { h = "l", j = "d", k = "u", l = "r", Left = "l", Down = "d", Up = "u", Right = "r" }
 local resize = { l = { -40, 0 }, r = { 40, 0 }, u = { 0, -40 }, d = { 0, 40 } }
 for key, dir in pairs(keys) do
-    bind("SUPER + " .. key,          hl.dsp.focus({ direction = dir }),       "Window: Focus " .. key)
+    if key ~= "l" then
+        bind("SUPER + " .. key,      hl.dsp.focus({ direction = dir }),       "Window: Focus " .. key)
+    end
     bind("SUPER + SHIFT + " .. key,  hl.dsp.window.move({ direction = dir }), "Window: Move " .. key)
     bind("SUPER + CTRL + " .. key,
         hl.dsp.window.resize({ x = resize[dir][1], y = resize[dir][2], relative = true }),
         "Window: Resize " .. key, { repeating = true })
 end
+-- Monitors (external screen): focus / send window to the next one
+bind("SUPER + period",          hl.dsp.focus({ monitor = "+1" }),       "Monitor: Focus next")
+bind("SUPER + comma",           hl.dsp.focus({ monitor = "-1" }),       "Monitor: Focus previous")
+bind("SUPER + SHIFT + period",  hl.dsp.window.move({ monitor = "+1" }), "Monitor: Send window to next")
+bind("SUPER + SHIFT + comma",   hl.dsp.window.move({ monitor = "-1" }), "Monitor: Send window to previous")
 bind("SUPER + mouse:272", hl.dsp.window.drag(),   "Window: Drag",   { mouse = true })
 bind("SUPER + mouse:273", hl.dsp.window.resize(), "Window: Resize", { mouse = true })
 
