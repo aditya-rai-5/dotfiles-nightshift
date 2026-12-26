@@ -46,4 +46,4 @@ Configs are symlinked, so editing a file here changes the live config.
 
 ## Docs
 
-[Installation](docs/installation.md) · [Keybindings](docs/keybindings.md) · [Neovim](docs/neovim.md) · [Troubleshooting](docs/troubleshooting.md)
+[Installation](docs/installation.md) · [Firewall](docs/firewall.md) · [Keybindings](docs/keybindings.md) · [Neovim](docs/neovim.md) · [Troubleshooting](docs/troubleshooting.md)
